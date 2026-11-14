@@ -10,6 +10,7 @@ var output: float
 
 func _ready() -> void:
 	#$vbox/description.text = description
+	#Hi Daniel is Stoopid
 	pass
 func _process(delta: float) -> void:
 	value.text = "inputs: "+str(inputs)+"\n"
