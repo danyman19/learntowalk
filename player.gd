@@ -6,6 +6,9 @@ const JUMP_VELOCITY = -400.0
 var run : bool
 var jump : bool
 
+func reset_player() -> void:
+	position = Vector2(54,227)
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
