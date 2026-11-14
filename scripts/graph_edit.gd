@@ -35,8 +35,14 @@ func create_node_at_pos(node_type: ENUMS.NODE_TYPE, description: String, positio
 func _drop_data(position: Vector2, data: Variant) -> void:
 	if not _can_drop_data(position, data):
 		return
-	
-	create_node_at_pos(data.get("type"), "", position)
+	var get_description: Dictionary[ENUMS.NODE_TYPE, String] ={
+		ENUMS.NODE_TYPE.RUN:"run",
+		ENUMS.NODE_TYPE.ALWAYS_ON:"always on",
+		ENUMS.NODE_TYPE.VISION:"vision",
+		ENUMS.NODE_TYPE.JUMP:"jump",
+		ENUMS.NODE_TYPE.SENSOR:"sensor"
+	}
+	create_node_at_pos(data.get("type"), get_description[data.get("type")], position)
 
 
 func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
