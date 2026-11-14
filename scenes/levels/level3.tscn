@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://cdb026u25fis8"]
+
+[ext_resource type="PackedScene" uid="uid://cm3rqamkntb4o" path="res://scenes/goal.tscn" id="2_dxuoh"]
+[ext_resource type="PackedScene" uid="uid://dma5g4nalaedv" path="res://scenes/level_assets/spike.tscn" id="3_eryyg"]
+[ext_resource type="Texture2D" uid="uid://d0j7hvkib6l2e" path="res://assets/backgrounds/level2.png" id="3_sru4k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t275y"]
+size = Vector2(1151, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5jb5"]
+size = Vector2(303.25, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frjko"]
+size = Vector2(350.75, 69)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7rt6"]
+size = Vector2(321, 76)
+
+[node name="Node" type="Node" unique_id=1815604107]
+
+[node name="goal" parent="." unique_id=1595569838 instance=ExtResource("2_dxuoh")]
+position = Vector2(58, -83)
+
+[node name="spike_container" type="Node" parent="." unique_id=469110581]
+
+[node name="spike" parent="spike_container" unique_id=2003954459 instance=ExtResource("3_eryyg")]
+position = Vector2(206, 461)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike2" parent="spike_container" unique_id=2038573087 instance=ExtResource("3_eryyg")]
+position = Vector2(256.00003, 461)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike3" parent="spike_container" unique_id=395762750 instance=ExtResource("3_eryyg")]
+position = Vector2(307, 461)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike4" parent="spike_container" unique_id=339029637 instance=ExtResource("3_eryyg")]
+position = Vector2(357.00003, 461)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike5" parent="spike_container" unique_id=1314276770 instance=ExtResource("3_eryyg")]
+position = Vector2(405, 461)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike7" parent="spike_container" unique_id=2044469480 instance=ExtResource("3_eryyg")]
+position = Vector2(481, 387)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike8" parent="spike_container" unique_id=1629035018 instance=ExtResource("3_eryyg")]
+position = Vector2(532, 387)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike9" parent="spike_container" unique_id=113646783 instance=ExtResource("3_eryyg")]
+position = Vector2(582, 387)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike10" parent="spike_container" unique_id=1647527177 instance=ExtResource("3_eryyg")]
+position = Vector2(630, 387)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike11" parent="spike_container" unique_id=1612853066 instance=ExtResource("3_eryyg")]
+position = Vector2(685, 310)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike12" parent="spike_container" unique_id=1130161854 instance=ExtResource("3_eryyg")]
+position = Vector2(735, 310)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike13" parent="spike_container" unique_id=1589513452 instance=ExtResource("3_eryyg")]
+position = Vector2(786, 310)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike14" parent="spike_container" unique_id=696456651 instance=ExtResource("3_eryyg")]
+position = Vector2(836, 310)
+scale = Vector2(0.3, 0.3)
+
+[node name="spike15" parent="spike_container" unique_id=1377965130 instance=ExtResource("3_eryyg")]
+position = Vector2(884, 310)
+scale = Vector2(0.3, 0.3)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1309488866]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=180719614]
+position = Vector2(575.5, 671)
+shape = SubResource("RectangleShape2D_t275y")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=727018251]
+position = Vector2(514.375, 580)
+shape = SubResource("RectangleShape2D_f5jb5")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1461822145]
+position = Vector2(746.625, 532.5)
+shape = SubResource("RectangleShape2D_frjko")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1434028711]
+position = Vector2(989.5, 457)
+shape = SubResource("RectangleShape2D_f7rt6")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1150338337]
+z_index = -10
+position = Vector2(575.52515, 401.99997)
+scale = Vector2(0.48201436, 0.48201442)
+texture = ExtResource("3_sru4k")
