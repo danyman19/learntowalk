@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cm3rqamkntb4o"]
+
+[ext_resource type="Script" uid="uid://d4fhrh5lq4dla" path="res://scripts/goal.gd" id="1_sx1j4"]
+[ext_resource type="Texture2D" uid="uid://csj2mudsoax5g" path="res://assets/water_full.png" id="1_uyam1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lrnn3"]
+size = Vector2(64.75, 50.25)
+
+[node name="goal" type="Area2D" unique_id=1595569838]
+script = ExtResource("1_sx1j4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=272008316]
+position = Vector2(1170, 211)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_uyam1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1710336220]
+position = Vector2(977, 477)
+shape = SubResource("RectangleShape2D_lrnn3")
