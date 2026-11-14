@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://j4xu60c72adp" path="res://icon.svg" id="1_1c4py"]
 [ext_resource type="PackedScene" uid="uid://cm3rqamkntb4o" path="res://scenes/goal.tscn" id="2_dxuoh"]
-[ext_resource type="PackedScene" uid="uid://dma5g4nalaedv" path="res://scenes/levels/spike.tscn" id="3_eryyg"]
+[ext_resource type="PackedScene" uid="uid://dma5g4nalaedv" path="res://scenes/level_assets/spike.tscn" id="3_eryyg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tto5"]
 size = Vector2(1148.25, 124)

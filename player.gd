@@ -27,7 +27,12 @@ func _process(delta: float) -> void:
 
 
 func reset_player() -> void:
-	position = Vector2(54,450)
+	var level = GameManager.selected_level_id
+	if level==3:
+		position = Vector2(54,450)
+	else:
+		position = Vector2(54, 200)
+	
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

@@ -46,7 +46,7 @@ func evaluate():
 	if node_type==ENUMS.NODE_TYPE.VISION:
 		return player.get_vision()
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
-		if not inputs.max():
+		if inputs.size()==0:
 			return 0.0
 		var slider:HSlider = get_node("vbox/sensor_slider")
 		var res = inputs.max()<slider.value/100
