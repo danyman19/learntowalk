@@ -55,15 +55,15 @@ func setup_level() -> void:
 	
 	for type in level_nodes[cur_level]:
 		if type=="run":
-			graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
+			node_editor.get_node("panel/vbox/run").visible=true
 		elif type=="always_on":
-			graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
+			node_editor.get_node("panel/vbox/always_on").visible=true
 		elif type=="jump":
-			graph_edit.create_node(ENUMS.NODE_TYPE.JUMP, "jump")
+			node_editor.get_node("panel/vbox/jump").visible=true
 		elif type=="sensor":
-			graph_edit.create_node(ENUMS.NODE_TYPE.SENSOR, "sensor")
+			node_editor.get_node("panel/vbox/sensor").visible=true
 		elif type=="vision":
-			graph_edit.create_node(ENUMS.NODE_TYPE.VISION, "vision")
+			node_editor.get_node("panel/vbox/vision").visible=true
 	
 
 func _on_goal_reached() -> void:

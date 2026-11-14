@@ -42,4 +42,39 @@ layout_mode = 2
 layout_mode = 2
 text = "Welcome to daniels fun level creator"
 
+[node name="always_on" type="Button" parent="node_editor/panel/vbox" unique_id=850430643]
+visible = false
+layout_mode = 2
+text = "Always On"
+script = ExtResource("2_uawrb")
+
+[node name="vision" type="Button" parent="node_editor/panel/vbox" unique_id=1773742142]
+visible = false
+layout_mode = 2
+text = "Vision"
+script = ExtResource("2_uawrb")
+type = 3
+
+[node name="run" type="Button" parent="node_editor/panel/vbox" unique_id=1588352555]
+visible = false
+layout_mode = 2
+text = "Run"
+script = ExtResource("2_uawrb")
+type = 1
+
+[node name="jump" type="Button" parent="node_editor/panel/vbox" unique_id=85689968]
+visible = false
+layout_mode = 2
+text = "Jump"
+script = ExtResource("2_uawrb")
+type = 2
+
+[node name="sensor" type="Button" parent="node_editor/panel/vbox" unique_id=908392613]
+visible = false
+layout_mode = 2
+text = "Sensor"
+script = ExtResource("2_uawrb")
+type = 4
+
 [connection signal="connection_request" from="node_editor/graph_edit" to="node_editor/graph_edit" method="_on_connection_request"]
+[connection signal="pressed" from="node_editor/panel/vbox/run" to="node_editor" method="_on_add_node_button_pressed"]
