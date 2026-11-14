@@ -15,7 +15,7 @@ size = Vector2(350.75, 69)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_elm24"]
 size = Vector2(321, 76)
 
-[node name="Node" type="Node" unique_id=1815604107]
+[node name="Node" type="Node2D" unique_id=609029511]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1657514061]
 

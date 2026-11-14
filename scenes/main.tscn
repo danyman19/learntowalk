@@ -12,7 +12,7 @@ position = Vector2(-100, 528)
 scale = Vector2(0.5, 0.5)
 
 [node name="build_scene" parent="." unique_id=2039482883 instance=ExtResource("3_sugp2")]
-position = Vector2(2, 7)
+position = Vector2(0, 90)
 
 [node name="run_button" type="Button" parent="." unique_id=1115002499]
 offset_left = 24.0
