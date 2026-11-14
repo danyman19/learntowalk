@@ -36,4 +36,12 @@ offset_right = 63.0
 offset_bottom = 176.0
 text = "Run"
 
+[node name="stop_button" type="Button" parent="." unique_id=1999611633]
+offset_left = 94.0
+offset_top = 146.0
+offset_right = 137.0
+offset_bottom = 177.0
+text = "Stop"
+
 [connection signal="pressed" from="run_button" to="." method="_on_run_button_pressed"]
+[connection signal="pressed" from="stop_button" to="." method="_on_stop_button_pressed"]
