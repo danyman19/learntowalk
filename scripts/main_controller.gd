@@ -14,9 +14,9 @@ var spike: Area2D
 
 var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
 var level2 : PackedScene = preload("res://scenes/levels/level2.tscn")
-var level2andHalf : PackedScene = preload("res://scenes/levels/level2andHalf.tscn")
 var level3 : PackedScene = preload("res://scenes/levels/level3.tscn")
-var levels: Array[PackedScene] = [level1, level2, level3]
+var level4 : PackedScene = preload("res://scenes/levels/level4.tscn")
+var levels: Array[PackedScene] = [level1, level2, level3, level4]
 var cur_level : int
 
 # Called when the node enters the scene tree for the first time.
@@ -38,6 +38,11 @@ func _ready() -> void:
 	goal = level.get_node("goal")
 	done = false
 	goal.goal_reached.connect(_on_goal_reached)
+	
+	var spike_container = level.get_node("spike_container")
+	if spike_container:
+		for child in spike_container.get_children():
+			child.spike_hit.connect(on_spike_hit)
 	
 	setup_level()
 
