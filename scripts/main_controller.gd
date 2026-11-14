@@ -12,53 +12,55 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-#func eval_network() -> void:
-	#var edges = graph_edit.get_connection_list()
-	#var nodes := {}
-	#var adjacency := {}
-	#var indegree := {}
-#
-	## Collect nodes and initialize dictionaries.
-	#for child in graph_edit.get_children():
-		#if child is NetworkNode:
-			#nodes[child.name] = child
-			#adjacency[child.name] = []
-			#indegree[child.name] = 0
-			#child.inputs.clear()
-#
-	## Build graph.
-	#for edge in edges:
-		#adjacency[edge.from_node].append(edge)
-		#indegree[edge.to_node] += 1
-#
-	## Find starting nodes.
-	#var queue := []
-#
-	#for node_name in nodes:
-		#if indegree[node_name] == 0:
-			#queue.append(node_name)
-#
-	## Execute network.
-	#var index := 0
-#
-	#while index < queue.size():
-		#var current_name = queue[index]
-		#index += 1
-#
-		#var current_node = nodes[current_name]
-		#var result = current_node.evaluate()
-#
-		## Propagate values.
-		#for edge in adjacency[current_name]:
-			#var target = nodes[edge.to_node]
-#
+func eval_network() -> void:
+	var edges = graph_edit.get_connection_list()
+	var nodes := {}
+	var adjacency := {}
+	var indegree := {}
+
+	# Collect nodes and initialize dictionaries.
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			nodes[child.name] = child
+			adjacency[child.name] = []
+			indegree[child.name] = 0
+			child.inputs.clear()
+
+	# Build graph.
+	for edge in edges:
+		adjacency[edge.from_node].append(edge)
+		indegree[edge.to_node] += 1
+
+	# Find starting nodes.
+	var queue := []
+
+	for node_name in nodes:
+		if indegree[node_name] == 0:
+			queue.append(node_name)
+
+	# Execute network.
+	var index := 0
+
+	while index < queue.size():
+		var current_name = queue[index]
+		index += 1
+
+		var current_node : NetworkNode = nodes[current_name]
+		var result = current_node.evaluate()
+		print("evaluating ", current_node.description.text)
+		
+		# Propagate values.
+		for edge in adjacency[current_name]:
+			var target = nodes[edge.to_node]
+			
 			#target.inputs[edge.to_port] = result
-#
-			#indegree[edge.to_node] -= 1
-#
-			#if indegree[edge.to_node] == 0:
-				#queue.append(edge.to_node)
+			target.inputs.append(result)
+	
+			indegree[edge.to_node] -= 1
+
+			if indegree[edge.to_node] == 0:
+				queue.append(edge.to_node)
 
 func _on_run_button_pressed() -> void:
-	print()
+	eval_network()
 	

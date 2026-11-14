@@ -5,9 +5,15 @@ var node_type: ENUMS.NODE_TYPE
 var description: Label
 var value: Label
 
+var inputs: Array[float]
+var output: float
+
 func _ready() -> void:
 	#$vbox/description.text = description
 	pass
+func _process(delta: float) -> void:
+	value.text = "inputs: "+str(inputs)+"\n"
+	value.text += "output: "+str(output)
 
 func init(id, type, text) -> void:
 	description = $vbox/description
@@ -24,18 +30,24 @@ func is_input():
 func is_behavior():
 	return node_type==ENUMS.NODE_TYPE.RUN||node_type==ENUMS.NODE_TYPE.JUMP
 
+func evaluate():
+	if node_type==ENUMS.NODE_TYPE.ALWAYS_ON:
+		return 1.0;
+	return 0.0
+
 func setup():
 	if is_behavior():
 		title = "Behavior node"
 		set_slot(0,
 		true, 0, Color.WHITE,
 		false, 0, Color.WHITE)
-	if is_input():
+	elif is_input():
 		title = "Input node"
 		set_slot(0,
 		false, 0, Color.WHITE,
 		true, 0, Color.WHITE)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	else:
+		title = "Middle node"
+		set_slot(0,
+		true, 0, Color.WHITE,
+		true, 0, Color.WHITE)
