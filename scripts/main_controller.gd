@@ -28,7 +28,7 @@ func _ready() -> void:
 	var level_path = "res://scenes/levels/level%d.tscn" % GameManager.selected_level_id
 	var level_scene = load(level_path)
 	level = level_scene.instantiate()
-	level.position.y -= 100
+	level.position.y -= 150
 	add_child(level)
 	
 	goal = level.get_node("goal")
@@ -55,15 +55,15 @@ func setup_level() -> void:
 	
 	for type in level_nodes[cur_level]:
 		if type=="run":
-			node_editor.get_node("panel/vbox/run").visible=true
+			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/run").visible=true
 		elif type=="always_on":
-			node_editor.get_node("panel/vbox/always_on").visible=true
+			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/always_on").visible=true
 		elif type=="jump":
-			node_editor.get_node("panel/vbox/jump").visible=true
+			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/jump").visible=true
 		elif type=="sensor":
-			node_editor.get_node("panel/vbox/sensor").visible=true
+			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/sensor").visible=true
 		elif type=="vision":
-			node_editor.get_node("panel/vbox/vision").visible=true
+			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/vision").visible=true
 	
 
 func _on_goal_reached() -> void:

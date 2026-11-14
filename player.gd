@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 func reset_player() -> void:
 	var level = GameManager.selected_level_id
 	if level==3:
-		position = Vector2(54,650)
+		position = Vector2(54,500)
 	else:
 		position = Vector2(54, 200)
 	

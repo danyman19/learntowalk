@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5l0amnnwuvid" path="res://scripts/node_editor.gd" id="1_74cor"]
 [ext_resource type="Script" uid="uid://chv7c1couf74g" path="res://scripts/graph_edit.gd" id="2_atyy8"]
+[ext_resource type="Script" uid="uid://c7bh0bibepgm0" path="res://scripts/add_node_button.gd" id="3_atyy8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbc4o"]
 bg_color = Color(0.22094142, 0.22094142, 0.22094133, 1)
@@ -31,7 +32,7 @@ script = ExtResource("2_atyy8")
 [node name="panel" type="PanelContainer" parent="node_editor" unique_id=1852458247]
 layout_mode = 0
 offset_top = 478.0
-offset_right = 284.0
+offset_right = 164.0
 offset_bottom = 735.0
 
 [node name="vbox" type="VBoxContainer" parent="node_editor/panel" unique_id=1441043339]
@@ -40,5 +41,56 @@ layout_mode = 2
 [node name="Label" type="Label" parent="node_editor/panel/vbox" unique_id=811112853]
 layout_mode = 2
 text = "Network Creator"
+
+[node name="Panel" type="PanelContainer" parent="node_editor" unique_id=1228518556]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 478.0
+offset_right = 282.0
+offset_bottom = 735.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="node_editor/Panel" unique_id=1808358422]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer" unique_id=2040330408]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=1194458227]
+layout_mode = 2
+text = "Nodes"
+
+[node name="always_on" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=30988582]
+visible = false
+layout_mode = 2
+text = "Always On"
+script = ExtResource("3_atyy8")
+
+[node name="vision" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=970561456]
+visible = false
+layout_mode = 2
+text = "Vision"
+script = ExtResource("3_atyy8")
+type = 3
+
+[node name="run" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=1847058206]
+visible = false
+layout_mode = 2
+text = "Run"
+script = ExtResource("3_atyy8")
+type = 1
+
+[node name="jump" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=776644793]
+visible = false
+layout_mode = 2
+text = "Jump"
+script = ExtResource("3_atyy8")
+type = 2
+
+[node name="sensor" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=385819152]
+visible = false
+layout_mode = 2
+text = "Sensor"
+script = ExtResource("3_atyy8")
+type = 4
 
 [connection signal="connection_request" from="node_editor/graph_edit" to="node_editor/graph_edit" method="_on_connection_request"]
