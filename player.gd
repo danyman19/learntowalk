@@ -31,7 +31,7 @@ func reset_player() -> void:
 	if level==3:
 		position = Vector2(54,500)
 	else:
-		position = Vector2(54, 200)
+		position = Vector2(54, 100)
 	
 
 func _physics_process(delta: float) -> void:
