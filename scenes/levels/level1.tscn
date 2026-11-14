@@ -1,22 +1,23 @@
-[gd_scene format=3 uid="uid://464c6htunl0d"]
+[gd_scene format=3 uid="uid://cuhlbkd4bpym3"]
 
 [ext_resource type="Texture2D" uid="uid://j4xu60c72adp" path="res://icon.svg" id="1_s1j21"]
 [ext_resource type="PackedScene" uid="uid://cm3rqamkntb4o" path="res://scenes/goal.tscn" id="2_sru4k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tto5"]
-size = Vector2(1128.5, 124)
+size = Vector2(1148.25, 124)
 
 [node name="Node" type="Node" unique_id=1815604107]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1657514061]
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=372727250]
-position = Vector2(560, 576)
-scale = Vector2(8.531251, 1)
+position = Vector2(582, 576)
+scale = Vector2(8.875, 1)
 texture = ExtResource("1_s1j21")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1474328236]
-position = Vector2(578.75, 569)
+position = Vector2(575.125, 574)
 shape = SubResource("RectangleShape2D_4tto5")
 
-[node name="goal" parent="." unique_id=1595569838 instance=ExtResource("2_4tcl0")]
+[node name="goal" parent="." unique_id=1595569838 instance=ExtResource("2_sru4k")]
+position = Vector2(111, 8)

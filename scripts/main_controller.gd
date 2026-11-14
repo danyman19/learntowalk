@@ -1,7 +1,7 @@
 extends Node2D
 
 var node_editor : Control
-var graph_edit : GraphEdit
+var graph_edit : GridEditor
 var running: bool
 var done: bool
 var cur_nodes: Dictionary[String, NetworkNode]
@@ -14,6 +14,8 @@ var goal : Area2D
 var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
 var level2 : PackedScene = preload("res://scenes/levels/level2.tscn")
 var level3 : PackedScene = preload("res://scenes/levels/level3.tscn")
+var levels: Array[PackedScene] = [level1, level2, level3]
+var cur_level : int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -27,12 +29,34 @@ func _ready() -> void:
 	running = false
 	done = false
 	
-	var level = level2.instantiate()
+	cur_level = GameManager.selected_level_id
+	var level = levels[cur_level-1].instantiate()
 	add_child(level)
 	
 	goal = level.get_node("goal")
 	done = false
 	goal.goal_reached.connect(_on_goal_reached)
+	
+	setup_level()
+
+func setup_level() -> void:
+	graph_edit.link(player)
+	
+	if cur_level==1:
+		graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
+		graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
+	elif cur_level==2:
+		graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
+		graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
+		graph_edit.create_node(ENUMS.NODE_TYPE.JUMP, "jump")
+	elif cur_level==3:
+		graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
+		graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
+		graph_edit.create_node(ENUMS.NODE_TYPE.JUMP, "jump")
+		graph_edit.create_node(ENUMS.NODE_TYPE.SENSOR, "sensor")
+		graph_edit.create_node(ENUMS.NODE_TYPE.VISION, "vision")
+	
+	
 
 func _on_goal_reached() -> void:
 	done = true

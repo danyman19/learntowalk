@@ -10,6 +10,8 @@ var is_greater: bool
 var inputs: Array[float]
 var output: float
 
+var player: Player
+
 func _ready() -> void:
 	#$vbox/description.text = description
 	pass
@@ -20,7 +22,8 @@ func _process(delta: float) -> void:
 		var slider:HSlider = get_node("vbox/sensor_slider")
 		sensor_line.text = str(slider.value/100)
 
-func init(id, type, text) -> void:
+func init(id, type, text, p) -> void:
+	player = p
 	description = $vbox/description
 	value = $vbox/value
 	sensor_line = $vbox/sensor_line
@@ -41,7 +44,7 @@ func evaluate():
 	if node_type==ENUMS.NODE_TYPE.ALWAYS_ON:
 		return 1;
 	if node_type==ENUMS.NODE_TYPE.VISION:
-		return 0.0
+		return player.get_vision()
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
 		if not inputs.max():
 			return 0.0

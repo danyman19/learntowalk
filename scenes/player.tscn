@@ -17,3 +17,6 @@ shape = SubResource("RectangleShape2D_5g3yw")
 position = Vector2(108, -193.99997)
 scale = Vector2(0.4107542, 0.39819866)
 texture = ExtResource("2_onrkg")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1238061637]
+target_position = Vector2(1000, 0)
