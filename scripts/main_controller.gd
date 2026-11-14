@@ -10,9 +10,11 @@ var status: Label
 
 var level : Node
 var goal : Area2D
+var spike: Area2D
 
 var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
 var level2 : PackedScene = preload("res://scenes/levels/level2.tscn")
+var level2andHalf : PackedScene = preload("res://scenes/levels/level2andHalf.tscn")
 var level3 : PackedScene = preload("res://scenes/levels/level3.tscn")
 var levels: Array[PackedScene] = [level1, level2, level3]
 var cur_level : int
@@ -60,6 +62,9 @@ func setup_level() -> void:
 
 func _on_goal_reached() -> void:
 	done = true
+	
+func on_spike_hit() -> void:
+	done=true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

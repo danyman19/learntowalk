@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tto5"]
 size = Vector2(1148.25, 124)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3yw"]
+size = Vector2(72, 111)
+
 [node name="Node" type="Node" unique_id=1815604107]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1657514061]

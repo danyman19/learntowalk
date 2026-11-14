@@ -25,8 +25,9 @@ func _process(delta: float) -> void:
 	#print(get_vision())
 	pass
 
+
 func reset_player() -> void:
-	position = Vector2(54,227)
+	position = Vector2(54,450)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -36,7 +37,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if is_on_floor():
 		
-		if Input.is_action_just_pressed("ui_accept"):
+		if Input.is_key_pressed(KEY_UP):
 			velocity.y = JUMP_VELOCITY
 		elif jump:
 			velocity.y = JUMP_VELOCITY
