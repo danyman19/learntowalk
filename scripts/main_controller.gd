@@ -12,6 +12,7 @@ var level : Node
 var goal : Area2D
 
 var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
+var level3 : PackedScene = preload("res://scenes/levels/level3.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,7 +21,7 @@ func _ready() -> void:
 	player = $player
 	status = $status
 	
-	var level = level1.instantiate()
+	var level = level3.instantiate()
 	add_child(level)
 	
 	goal = level.get_node("goal")

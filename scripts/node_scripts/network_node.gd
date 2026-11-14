@@ -33,16 +33,18 @@ func init(id, type, text) -> void:
 	setup_UI()
 
 func is_input():
-	return node_type==ENUMS.NODE_TYPE.ALWAYS_ON
+	return node_type==ENUMS.NODE_TYPE.ALWAYS_ON || node_type==ENUMS.NODE_TYPE.VISION
 func is_behavior():
 	return node_type==ENUMS.NODE_TYPE.RUN||node_type==ENUMS.NODE_TYPE.JUMP
 
 func evaluate():
 	if node_type==ENUMS.NODE_TYPE.ALWAYS_ON:
 		return 0.6;
-	if is_behavior():
-		return inputs.max()
+	if node_type==ENUMS.NODE_TYPE.VISION:
+		return 0.0
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
+		if not inputs.max():
+			return 0.0
 		var slider:HSlider = get_node("vbox/sensor_slider")
 		var res = inputs.max()<slider.value/100
 		if is_greater:
@@ -51,6 +53,8 @@ func evaluate():
 			return 1.0
 		else:
 			return 0.0
+	if is_behavior():
+		return inputs.max()
 	return 0.0
 
 func setup_slots():
