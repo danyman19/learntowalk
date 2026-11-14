@@ -50,7 +50,8 @@ func setup_level() -> void:
 		2: ["run","always_on","jump"],
 		3: ["run","always_on","jump","sensor","vision"],
 		4: ["run","always_on","jump","sensor","vision"],
-		5: ["run","always_on","jump","sensor","vision"]
+		5: ["run","always_on","jump","sensor","vision"],
+		6: ["run","always_on","jump","sensor","vision"]
 	}
 	
 	for type in level_nodes[cur_level]:
