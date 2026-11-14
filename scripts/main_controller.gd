@@ -3,18 +3,59 @@ extends Node2D
 var node_editor : Control
 var graph_edit : GraphEdit
 var running: bool
+var done: bool
 var cur_nodes: Dictionary[String, NetworkNode]
+var player : Player
+var status: Label
+
+var level : Node
+var goal : Area2D
+
+var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	node_editor = $build_scene/node_editor
 	graph_edit = $build_scene/node_editor/graph_edit
+	player = $player
+	status = $status
+	
+	var level = level1.instantiate()
+	add_child(level)
+	
+	goal = level.get_node("goal")
+	done = false
+	goal.goal_reached.connect(_on_goal_reached)
+
+func _on_goal_reached() -> void:
+	done = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if running:
+	if running or not done:
 		eval_network()
-		
+		run_behavior(true)
+		status.text = "Running"
+	else:
+		run_behavior(false)
+		status.text = "Stopped"
+		if done:
+			status.text = "YOU WON!!!"
+
+func run_behavior(go: bool) -> void:
+	var run_node : NetworkNode = cur_nodes.get("run")
+	var jump_node : NetworkNode = cur_nodes.get("jump")
+	
+	if run_node:
+		if not go:
+			player.run = false
+		else:
+			player.run = run_node.output==1.0
+	if jump_node:
+		if not go:
+			player.jump = false
+		else:
+			player.jump = jump_node.output==1.0
 
 func eval_network() -> void:
 	var edges = graph_edit.get_connection_list()
