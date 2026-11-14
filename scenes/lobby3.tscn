@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cheq11u7kov34"]
+
+[ext_resource type="Script" uid="uid://cm17qyi4adyjf" path="res://scripts/level_buttons.gd" id="1_2ks2m"]
+
+[node name="Node2D" type="Node2D" unique_id=878276511]
+position = Vector2(196, 149)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1214113975]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1246896160]
+layout_mode = 2
+text = "Hello welcome"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=818229979]
+layout_mode = 2
+script = ExtResource("1_2ks2m")

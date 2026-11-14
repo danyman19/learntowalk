@@ -50,7 +50,8 @@ func setup_level() -> void:
 		2: ["run","always_on","jump"],
 		3: ["run","always_on","jump","sensor","vision"],
 		4: ["run","always_on","jump","sensor","vision"],
-		5: ["run","always_on","jump","sensor","vision"]
+		5: ["run","always_on","jump","sensor","vision"],
+		6: ["run","always_on","jump","sensor","vision"]
 	}
 	
 	for type in level_nodes[cur_level]:
@@ -64,7 +65,6 @@ func setup_level() -> void:
 			node_editor.get_node("panel/vbox/sensor").visible=true
 		elif type=="vision":
 			node_editor.get_node("panel/vbox/vision").visible=true
-	
 
 func _on_goal_reached() -> void:
 	done = true
