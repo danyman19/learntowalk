@@ -23,7 +23,6 @@ offset_top = 478.0
 offset_right = 1170.0
 offset_bottom = 713.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_rbc4o")
-scroll_offset = Vector2(-326, -165)
 snapping_enabled = false
 minimap_enabled = false
 show_menu = false
@@ -32,7 +31,7 @@ script = ExtResource("2_atyy8")
 [node name="panel" type="PanelContainer" parent="node_editor" unique_id=1852458247]
 layout_mode = 0
 offset_top = 478.0
-offset_right = 282.0
+offset_right = 284.0
 offset_bottom = 735.0
 
 [node name="vbox" type="VBoxContainer" parent="node_editor/panel" unique_id=1441043339]
@@ -40,41 +39,6 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="node_editor/panel/vbox" unique_id=811112853]
 layout_mode = 2
-text = "Welcome to daniels fun level creator"
-
-[node name="always_on" type="Button" parent="node_editor/panel/vbox" unique_id=850430643]
-visible = false
-layout_mode = 2
-text = "Always On"
-script = ExtResource("2_uawrb")
-
-[node name="vision" type="Button" parent="node_editor/panel/vbox" unique_id=1773742142]
-visible = false
-layout_mode = 2
-text = "Vision"
-script = ExtResource("2_uawrb")
-type = 3
-
-[node name="run" type="Button" parent="node_editor/panel/vbox" unique_id=1588352555]
-visible = false
-layout_mode = 2
-text = "Run"
-script = ExtResource("2_uawrb")
-type = 1
-
-[node name="jump" type="Button" parent="node_editor/panel/vbox" unique_id=85689968]
-visible = false
-layout_mode = 2
-text = "Jump"
-script = ExtResource("2_uawrb")
-type = 2
-
-[node name="sensor" type="Button" parent="node_editor/panel/vbox" unique_id=908392613]
-visible = false
-layout_mode = 2
-text = "Sensor"
-script = ExtResource("2_uawrb")
-type = 4
+text = "Network Creator"
 
 [connection signal="connection_request" from="node_editor/graph_edit" to="node_editor/graph_edit" method="_on_connection_request"]
-[connection signal="pressed" from="node_editor/panel/vbox/run" to="node_editor" method="_on_add_node_button_pressed"]
