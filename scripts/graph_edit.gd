@@ -1,18 +1,21 @@
+class_name GridEditor
 extends GraphEdit
 
 var network_node_scene = preload("res://scenes/network_node.tscn")
 var node_count := 0
 var offset: Vector2
 
+var player : Player
+
 func _can_drop_data(_position: Vector2, data: Variant) -> bool:
 	return data is Dictionary
 
+func link(p: Player):
+	player = p
+
 func _ready() -> void:
-	create_node(ENUMS.NODE_TYPE.RUN, "run")
-	create_node(ENUMS.NODE_TYPE.JUMP, "jump")
-	create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
-	create_node(ENUMS.NODE_TYPE.SENSOR, "sensor")
-	create_node(ENUMS.NODE_TYPE.VISION, "vision")
+	#mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pass
 
 func _process(delta: float) -> void:
 	pass
@@ -24,7 +27,7 @@ func create_node(node_type: ENUMS.NODE_TYPE, description: String):
 func create_node_at_pos(node_type: ENUMS.NODE_TYPE, description: String, position: Vector2) -> void:
 	var new_node : NetworkNode = network_node_scene.instantiate()
 	node_count += 1
-	new_node.init(node_count, node_type, description)
+	new_node.init(node_count, node_type, description, player)
 	
 	add_child(new_node)
 	new_node.position_offset = (position + scroll_offset) / zoom

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bcrkkgeyieu1n"]
+
+[ext_resource type="Script" uid="uid://cm17qyi4adyjf" path="res://scripts/level_buttons.gd" id="1_o1atq"]
+
+[node name="Node2D" type="Node2D" unique_id=498343023]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=997827791]
+offset_left = 196.0
+offset_top = 105.0
+offset_right = 861.0
+offset_bottom = 485.0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1535751391]
+layout_mode = 2
+text = "Welcome to LEARN TO WALK
+You control a robot to get to the end with a network or nodes"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=374856669]
+layout_mode = 2
+script = ExtResource("1_o1atq")
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1554283197]
+layout_mode = 2
+text = "Level 1"
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=299506111]
+layout_mode = 2
+text = "Level 2"
+
+[node name="Button3" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=127033926]
+layout_mode = 2
+text = "Level 3"

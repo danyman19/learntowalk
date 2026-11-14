@@ -5,6 +5,25 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 var run : bool
 var jump : bool
+var ray : RayCast2D
+
+func _ready():
+	ray = $RayCast2D
+
+func get_vision():
+	if ray.is_colliding():
+		var collision_point = ray.get_collision_point()
+		var distance = global_position.distance_to(collision_point)
+		var zeroed = distance-29.26953125
+		
+		var proximity = 1.0 - clamp(zeroed/500.0, 0.0, 1.0)
+		var rounded = ceil(proximity*100.0)/100.0
+		return rounded
+	return 0.0
+
+func _process(delta: float) -> void:
+	#print(get_vision())
+	pass
 
 
 func reset_player() -> void:
