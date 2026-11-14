@@ -13,6 +13,7 @@ var goal : Area2D
 
 var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
 var level2 : PackedScene = preload("res://scenes/levels/level2.tscn")
+var level3 : PackedScene = preload("res://scenes/levels/level3.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
