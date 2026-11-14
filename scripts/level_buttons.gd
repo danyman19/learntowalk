@@ -1,11 +1,14 @@
 extends HBoxContainer
 
+const num_levels = 6
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	for i in range(get_children().size()):
-		var button: Button = get_children()[i]
+	for i in range(num_levels):
+		var button: Button = Button.new()
+		button.text = "Level "+str(i+1)
 		button.pressed.connect(_on_level_pressed.bind(i+1))
+		add_child(button)
 
 
 func _on_level_pressed(level_id: int):
