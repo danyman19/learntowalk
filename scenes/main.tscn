@@ -8,7 +8,7 @@
 script = ExtResource("1_jyhfs")
 
 [node name="player" parent="." unique_id=1035563283 instance=ExtResource("1_0wfyh")]
-position = Vector2(349, 60)
+position = Vector2(54, 227)
 scale = Vector2(0.5, 0.5)
 
 [node name="build_scene" parent="." unique_id=2039482883 instance=ExtResource("3_sugp2")]
@@ -26,7 +26,7 @@ offset_left = 94.0
 offset_top = 146.0
 offset_right = 137.0
 offset_bottom = 177.0
-text = "Stop"
+text = "Reset"
 
 [node name="status" type="Label" parent="." unique_id=195521334]
 offset_left = 29.0

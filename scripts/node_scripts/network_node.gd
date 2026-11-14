@@ -39,10 +39,13 @@ func is_behavior():
 
 func evaluate():
 	if node_type==ENUMS.NODE_TYPE.ALWAYS_ON:
-		return 0.6;
+		return 1;
 	if is_behavior():
 		return inputs.max()
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
+		if not inputs.max():
+			return 0.0
+		
 		var slider:HSlider = get_node("vbox/sensor_slider")
 		var res = inputs.max()<slider.value/100
 		if is_greater:
