@@ -1,47 +1,45 @@
 [gd_scene format=3 uid="uid://36nae3vqwmnq"]
 
-[ext_resource type="Texture2D" uid="uid://j4xu60c72adp" path="res://icon.svg" id="1_nos0u"]
 [ext_resource type="PackedScene" uid="uid://cm3rqamkntb4o" path="res://scenes/goal.tscn" id="2_71baw"]
+[ext_resource type="Texture2D" uid="uid://d0j7hvkib6l2e" path="res://assets/backgrounds/level2.png" id="2_nos0u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tto5"]
-size = Vector2(1148.25, 124)
+size = Vector2(1151, 124)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3yw"]
-size = Vector2(826.25, 48.5)
+size = Vector2(303.25, 58)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lrnn3"]
-size = Vector2(463.5, 52)
+size = Vector2(350.75, 69)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_elm24"]
+size = Vector2(321, 76)
 
 [node name="Node" type="Node" unique_id=1815604107]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1657514061]
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=372727250]
-position = Vector2(582, 576)
-scale = Vector2(8.875, 1)
-texture = ExtResource("1_nos0u")
-
-[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D" unique_id=626307765]
-position = Vector2(738, 486.82147)
-scale = Vector2(-6.4347744, 0.41787192)
-texture = ExtResource("1_nos0u")
-
-[node name="Sprite2D3" type="Sprite2D" parent="StaticBody2D" unique_id=1176207164]
-position = Vector2(916, 435.1875)
-scale = Vector2(-3.626217, 0.42948034)
-texture = ExtResource("1_nos0u")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1474328236]
-position = Vector2(575.125, 574)
+position = Vector2(575.5, 671)
 shape = SubResource("RectangleShape2D_4tto5")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1947818126]
-position = Vector2(738.875, 486)
+position = Vector2(514.375, 580)
 shape = SubResource("RectangleShape2D_5g3yw")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=244127011]
-position = Vector2(918.25, 435)
+position = Vector2(746.625, 532.5)
 shape = SubResource("RectangleShape2D_lrnn3")
 
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=68654502]
+position = Vector2(989.5, 457)
+shape = SubResource("RectangleShape2D_elm24")
+
 [node name="goal" parent="." unique_id=1595569838 instance=ExtResource("2_71baw")]
-position = Vector2(110, -98)
+position = Vector2(68, -83)
+
+[node name="background" type="Sprite2D" parent="." unique_id=1555593259]
+z_index = -10
+position = Vector2(575.52515, 401.99997)
+scale = Vector2(0.48201436, 0.48201442)
+texture = ExtResource("2_nos0u")
