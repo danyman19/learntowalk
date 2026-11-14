@@ -10,9 +10,11 @@ var status: Label
 
 var level : Node
 var goal : Area2D
+var spike: Area2D
 
 var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
 var level2 : PackedScene = preload("res://scenes/levels/level2.tscn")
+var level2andHalf : PackedScene = preload("res://scenes/levels/level2andHalf.tscn")
 var level3 : PackedScene = preload("res://scenes/levels/level3.tscn")
 
 # Called when the node enters the scene tree for the first time.
@@ -27,15 +29,24 @@ func _ready() -> void:
 	running = false
 	done = false
 	
-	var level = level2.instantiate()
+	var level = level3.instantiate()
 	add_child(level)
 	
 	goal = level.get_node("goal")
 	done = false
 	goal.goal_reached.connect(_on_goal_reached)
+	
+	
+	var spike_container = level.get_node("spike_container")
+	if spike_container:
+		for child in spike_container.get_children():
+			child.spike_hit.connect(on_spike_hit)
 
 func _on_goal_reached() -> void:
 	done = true
+	
+func on_spike_hit() -> void:
+	done=true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
