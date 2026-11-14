@@ -16,12 +16,12 @@ size = Vector2(350.75, 69)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f7rt6"]
 size = Vector2(321, 76)
 
-[node name="Node" type="Node" unique_id=1815604107]
+[node name="Node" type="Node2D" unique_id=1713284294]
 
 [node name="goal" parent="." unique_id=1595569838 instance=ExtResource("2_dxuoh")]
 position = Vector2(58, -83)
 
-[node name="spike_container" type="Node" parent="." unique_id=469110581]
+[node name="spike_container" type="Node2D" parent="." unique_id=313363115]
 
 [node name="spike" parent="spike_container" unique_id=2003954459 instance=ExtResource("3_eryyg")]
 position = Vector2(206, 461)

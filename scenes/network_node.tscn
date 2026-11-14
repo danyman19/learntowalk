@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c0ye86tc8dgi2" path="res://scripts/node_scripts/network_node.gd" id="1_2msew"]
 
 [node name="GraphNode" type="GraphNode" unique_id=46404664]
+z_index = 100
 offset_left = 311.0
 offset_top = 288.0
 offset_right = 442.0

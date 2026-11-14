@@ -23,7 +23,7 @@ size = Vector2(164, 31.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmvkm"]
 size = Vector2(143, 63.5)
 
-[node name="Node" type="Node" unique_id=1815604107]
+[node name="Node" type="Node2D" unique_id=1844382148]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1657514061]
 
@@ -63,27 +63,27 @@ position = Vector2(986, 440.25)
 scale = Vector2(2.5625, 3.2617185)
 texture = ExtResource("1_5yen4")
 
-[node name="spike_container" type="Node" parent="." unique_id=516029162]
+[node name="spike_container" type="Node2D" parent="." unique_id=2140913587]
 
 [node name="spike" parent="spike_container" unique_id=2003954459 instance=ExtResource("3_7um5s")]
 position = Vector2(807, 545)
-rotation = 4.712389
+rotation = -1.5707964
 scale = Vector2(0.3, 0.3)
 
 [node name="spike2" parent="spike_container" unique_id=1715466051 instance=ExtResource("3_7um5s")]
 position = Vector2(808.00006, 495.00003)
-rotation = 4.712389
+rotation = -1.5707964
 scale = Vector2(0.3, 0.3)
 
 [node name="spike3" parent="spike_container" unique_id=1679154561 instance=ExtResource("3_7um5s")]
 position = Vector2(808, 445.00003)
-rotation = 4.712389
+rotation = -1.5707964
 scale = Vector2(0.3, 0.3)
 
 [node name="goal" parent="." unique_id=1595569838 instance=ExtResource("2_7um5s")]
 position = Vector2(-575, 98)
 
-[node name="falling_block_container" type="Node" parent="." unique_id=1662243764]
+[node name="falling_block_container" type="Node2D" parent="." unique_id=340076020]
 
 [node name="falling_block" type="StaticBody2D" parent="falling_block_container" unique_id=968615774]
 script = ExtResource("4_37jyc")

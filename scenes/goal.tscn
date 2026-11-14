@@ -2,15 +2,18 @@
 
 [ext_resource type="Script" uid="uid://d4fhrh5lq4dla" path="res://scripts/goal.gd" id="1_sx1j4"]
 [ext_resource type="Texture2D" uid="uid://csj2mudsoax5g" path="res://assets/water_full.png" id="1_uyam1"]
+[ext_resource type="Texture2D" uid="uid://bspugik5acgel" path="res://assets/water_empty.png" id="3_w3gav"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lrnn3"]
 size = Vector2(64.75, 50.25)
 
 [node name="goal" type="Area2D" unique_id=1595569838]
 script = ExtResource("1_sx1j4")
+inactive_texture = ExtResource("1_uyam1")
+active_texture = ExtResource("3_w3gav")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=272008316]
-position = Vector2(1170, 211)
+position = Vector2(977, 469.99997)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("1_uyam1")
 

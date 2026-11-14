@@ -28,6 +28,7 @@ func _ready() -> void:
 	var level_path = "res://scenes/levels/level%d.tscn" % GameManager.selected_level_id
 	var level_scene = load(level_path)
 	level = level_scene.instantiate()
+	level.position.y -= 100
 	add_child(level)
 	
 	goal = level.get_node("goal")

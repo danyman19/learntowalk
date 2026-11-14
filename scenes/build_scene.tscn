@@ -2,23 +2,28 @@
 
 [ext_resource type="Script" uid="uid://b5l0amnnwuvid" path="res://scripts/node_editor.gd" id="1_74cor"]
 [ext_resource type="Script" uid="uid://chv7c1couf74g" path="res://scripts/graph_edit.gd" id="2_atyy8"]
-[ext_resource type="Script" uid="uid://c7bh0bibepgm0" path="res://scripts/add_node_button.gd" id="2_uawrb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbc4o"]
+bg_color = Color(0.22094142, 0.22094142, 0.22094133, 1)
 
 [node name="build_scene" type="Node2D" unique_id=2039482883]
 
 [node name="node_editor" type="Control" parent="." unique_id=885896773]
 layout_mode = 3
 anchors_preset = 0
+offset_top = -55.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = -15.0
 script = ExtResource("1_74cor")
 
 [node name="graph_edit" type="GraphEdit" parent="node_editor" unique_id=453008475]
 layout_mode = 0
-offset_left = 331.0
-offset_top = 1.0
-offset_right = 1151.0
-offset_bottom = 647.0
+offset_left = 281.0
+offset_top = 478.0
+offset_right = 1170.0
+offset_bottom = 713.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rbc4o")
+scroll_offset = Vector2(-326, -165)
 snapping_enabled = false
 minimap_enabled = false
 show_menu = false
@@ -26,8 +31,9 @@ script = ExtResource("2_atyy8")
 
 [node name="panel" type="PanelContainer" parent="node_editor" unique_id=1852458247]
 layout_mode = 0
-offset_right = 329.0
-offset_bottom = 643.0
+offset_top = 478.0
+offset_right = 282.0
+offset_bottom = 735.0
 
 [node name="vbox" type="VBoxContainer" parent="node_editor/panel" unique_id=1441043339]
 layout_mode = 2
