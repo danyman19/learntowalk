@@ -11,6 +11,7 @@ func _ready() -> void:
 	create_node(ENUMS.NODE_TYPE.RUN, "run")
 	create_node(ENUMS.NODE_TYPE.JUMP, "jump")
 	create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
+	create_node(ENUMS.NODE_TYPE.SENSOR, "sensor")
 
 func _process(delta: float) -> void:
 	pass

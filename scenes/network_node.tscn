@@ -31,3 +31,6 @@ text = "description"
 [node name="value" type="Label" parent="vbox" unique_id=1878423919]
 layout_mode = 2
 text = "0-1"
+
+[node name="sensor_line" type="Label" parent="vbox" unique_id=624085138]
+layout_mode = 2

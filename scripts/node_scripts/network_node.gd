@@ -4,27 +4,33 @@ extends GraphNode
 var node_type: ENUMS.NODE_TYPE
 var description: Label
 var value: Label
+var sensor_line: Label
+var is_greater: bool
 
 var inputs: Array[float]
 var output: float
 
 func _ready() -> void:
 	#$vbox/description.text = description
-	#Hi Daniel is Stoopid
 	pass
 func _process(delta: float) -> void:
 	value.text = "inputs: "+str(inputs)+"\n"
 	value.text += "output: "+str(output)
+	if node_type==ENUMS.NODE_TYPE.SENSOR:
+		var slider:HSlider = get_node("vbox/sensor_slider")
+		sensor_line.text = str(slider.value/100)
 
 func init(id, type, text) -> void:
 	description = $vbox/description
 	value = $vbox/value
+	sensor_line = $vbox/sensor_line
 	
 	node_type = type
 	description.text = text
 	value.text = "0"
 	
-	setup()
+	setup_slots()
+	setup_UI()
 
 func is_input():
 	return node_type==ENUMS.NODE_TYPE.ALWAYS_ON
@@ -33,12 +39,21 @@ func is_behavior():
 
 func evaluate():
 	if node_type==ENUMS.NODE_TYPE.ALWAYS_ON:
-		return 1.0;
+		return 0.6;
 	if is_behavior():
 		return inputs.max()
+	if node_type==ENUMS.NODE_TYPE.SENSOR:
+		var slider:HSlider = get_node("vbox/sensor_slider")
+		var res = inputs.max()<slider.value/100
+		if is_greater:
+			res = inputs.max()>slider.value/100
+		if res:
+			return 1.0
+		else:
+			return 0.0
 	return 0.0
 
-func setup():
+func setup_slots():
 	if is_behavior():
 		title = "Behavior node"
 		set_slot(0,
@@ -54,3 +69,24 @@ func setup():
 		set_slot(0,
 		true, 0, Color.WHITE,
 		true, 0, Color.WHITE)
+
+func setup_UI():
+	if node_type==ENUMS.NODE_TYPE.SENSOR:
+		is_greater=false
+		var slider = HSlider.new()
+		slider.name="sensor_slider"
+		$vbox.add_child(slider)
+		
+		var button = Button.new()
+		button.name="swap_button"
+		button.text="less than"
+		button.pressed.connect(button_press)
+		$vbox.add_child(button)
+
+func button_press():
+	is_greater=not is_greater
+	var button = get_node("vbox/swap_button")
+	if(is_greater):
+		button.text="greater than"
+	else:
+		button.text="less than"
