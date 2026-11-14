@@ -20,6 +20,8 @@ offset_top = 1.0
 offset_right = 1151.0
 offset_bottom = 647.0
 snapping_enabled = false
+minimap_enabled = false
+show_menu = false
 script = ExtResource("2_atyy8")
 
 [node name="panel" type="PanelContainer" parent="node_editor" unique_id=1852458247]

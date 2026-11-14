@@ -2,8 +2,11 @@ extends Node2D
 
 var node_editor : Control
 var graph_edit : GridEditor
+
+var dead : bool
 var running: bool
 var done: bool
+
 var cur_nodes: Dictionary[String, NetworkNode]
 var player : Player
 var status: Label
@@ -12,11 +15,6 @@ var level : Node
 var goal : Area2D
 var spike: Area2D
 
-var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
-var level2 : PackedScene = preload("res://scenes/levels/level2.tscn")
-var level2andHalf : PackedScene = preload("res://scenes/levels/level2andHalf.tscn")
-var level3 : PackedScene = preload("res://scenes/levels/level3.tscn")
-var levels: Array[PackedScene] = [level1, level2, level3]
 var cur_level : int
 
 # Called when the node enters the scene tree for the first time.
@@ -26,45 +24,53 @@ func _ready() -> void:
 	player = $player
 	status = $status
 	
-	player.reset_player()
-	
-	running = false
-	done = false
-	
 	cur_level = GameManager.selected_level_id
-	var level = levels[cur_level-1].instantiate()
+	var level_path = "res://scenes/levels/level%d.tscn" % GameManager.selected_level_id
+	var level_scene = load(level_path)
+	level = level_scene.instantiate()
 	add_child(level)
 	
 	goal = level.get_node("goal")
-	done = false
-	goal.goal_reached.connect(_on_goal_reached)
+	if goal:
+		goal.goal_reached.connect(_on_goal_reached)
 	
+	var spike_container = level.get_node("spike_container")
+	if spike_container:
+		for child in spike_container.get_children():
+			child.spike_hit.connect(on_spike_hit)
 	setup_level()
+	_reset()
 
 func setup_level() -> void:
 	graph_edit.link(player)
 	
-	if cur_level==1:
-		graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
-		graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
-	elif cur_level==2:
-		graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
-		graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
-		graph_edit.create_node(ENUMS.NODE_TYPE.JUMP, "jump")
-	elif cur_level==3:
-		graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
-		graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
-		graph_edit.create_node(ENUMS.NODE_TYPE.JUMP, "jump")
-		graph_edit.create_node(ENUMS.NODE_TYPE.SENSOR, "sensor")
-		graph_edit.create_node(ENUMS.NODE_TYPE.VISION, "vision")
+	var level_nodes: Dictionary[int, Array] = {
+		1: ["run", "always_on"],
+		2: ["run","always_on","jump"],
+		3: ["run","always_on","jump","sensor","vision"],
+		4: ["run","always_on","jump","sensor","vision"],
+		5: ["run","always_on","jump","sensor","vision"]
+	}
 	
+	for type in level_nodes[cur_level]:
+		if type=="run":
+			graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
+		elif type=="always_on":
+			graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
+		elif type=="jump":
+			graph_edit.create_node(ENUMS.NODE_TYPE.JUMP, "jump")
+		elif type=="sensor":
+			graph_edit.create_node(ENUMS.NODE_TYPE.SENSOR, "sensor")
+		elif type=="vision":
+			graph_edit.create_node(ENUMS.NODE_TYPE.VISION, "vision")
 	
 
 func _on_goal_reached() -> void:
 	done = true
 	
 func on_spike_hit() -> void:
-	done=true
+	done = true
+	dead = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -76,7 +82,10 @@ func _process(delta: float) -> void:
 		run_behavior(false)
 		status.text = "Stopped"
 		if done:
-			status.text = "YOU WON!!!"
+			if dead:
+				status.text = "you died :( try again"
+			else:
+				status.text = "YOU WON!!!"
 
 func run_behavior(go: bool) -> void:
 	var run_node : NetworkNode = cur_nodes.get("run")
@@ -152,6 +161,18 @@ func _on_run_button_pressed() -> void:
 	running = true
 
 func _on_stop_button_pressed() -> void:
+	_reset()
+
+func _reset() -> void:
 	running = false
 	done = false
+	dead = false
 	player.reset_player()
+	
+	var falling_block_container = level.get_node("falling_block_container")
+	if falling_block_container:
+		for child in falling_block_container.get_children():
+			child.reset_block()
+
+func _on_return_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/lobby.tscn")

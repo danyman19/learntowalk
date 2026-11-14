@@ -4,11 +4,11 @@
 [ext_resource type="Script" uid="uid://db3hkw1he4aq5" path="res://scripts/main_controller.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://qnxd25hi72he" path="res://scenes/build_scene.tscn" id="3_sugp2"]
 
-[node name="Node2D" type="Node2D" unique_id=1932227040]
+[node name="Node2D2" type="Node2D" unique_id=1932227040]
 script = ExtResource("1_jyhfs")
 
 [node name="player" parent="." unique_id=1035563283 instance=ExtResource("1_0wfyh")]
-position = Vector2(406, 528)
+position = Vector2(-100, 528)
 scale = Vector2(0.5, 0.5)
 
 [node name="build_scene" parent="." unique_id=2039482883 instance=ExtResource("3_sugp2")]
@@ -34,5 +34,13 @@ offset_top = 201.0
 offset_right = 69.0
 offset_bottom = 224.0
 
+[node name="return_button" type="Button" parent="." unique_id=1258014923]
+offset_left = 28.0
+offset_top = 92.0
+offset_right = 158.0
+offset_bottom = 123.0
+text = "Return to Menu"
+
 [connection signal="pressed" from="run_button" to="." method="_on_run_button_pressed"]
 [connection signal="pressed" from="stop_button" to="." method="_on_stop_button_pressed"]
+[connection signal="pressed" from="return_button" to="." method="_on_return_button_pressed"]

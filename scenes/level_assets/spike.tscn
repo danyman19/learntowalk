@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dma5g4nalaedv"]
 
-[ext_resource type="Script" uid="uid://dolsjb1fgiwcs" path="res://scenes/levels/spike.gd" id="1_0in6r"]
+[ext_resource type="Script" uid="uid://dolsjb1fgiwcs" path="res://scenes/level_assets/spike.gd" id="1_0in6r"]
 [ext_resource type="Texture2D" uid="uid://31ro6jnjav08" path="res://assets/Spike.png" id="2_65rg6"]
 
 [node name="spike" type="Area2D" unique_id=2003954459]

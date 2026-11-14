@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b57cl2yoig6w8"]
+
+[ext_resource type="Texture2D" uid="uid://j4xu60c72adp" path="res://icon.svg" id="1_x6ivy"]
+[ext_resource type="PackedScene" uid="uid://cm3rqamkntb4o" path="res://scenes/goal.tscn" id="2_4tcl0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4tto5"]
+size = Vector2(1128.5, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3yw"]
+size = Vector2(243.5, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lrnn3"]
+size = Vector2(220.5, 144.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yx8vh"]
+size = Vector2(223.75, 221)
+
+[node name="Node" type="Node" unique_id=1815604107]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1657514061]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=372727250]
+position = Vector2(560, 576)
+scale = Vector2(8.531251, 1)
+texture = ExtResource("1_x6ivy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1474328236]
+position = Vector2(578.75, 569)
+shape = SubResource("RectangleShape2D_4tto5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=2023927124]
+position = Vector2(236.25, 464)
+shape = SubResource("RectangleShape2D_5g3yw")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=761499101]
+position = Vector2(633.75, 428.375)
+shape = SubResource("RectangleShape2D_lrnn3")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=142006157]
+position = Vector2(1029.125, 391.5)
+shape = SubResource("RectangleShape2D_yx8vh")
+
+[node name="goal" parent="." unique_id=1595569838 instance=ExtResource("2_4tcl0")]
+position = Vector2(128, -218)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1574634044]
+position = Vector2(238, 467.99997)
+scale = Vector2(1.9296875, 0.7031247)
+texture = ExtResource("1_x6ivy")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2127000507]
+position = Vector2(633, 435)
+scale = Vector2(1.7660085, 1.2315067)
+texture = ExtResource("1_x6ivy")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=36504175]
+position = Vector2(1029, 396.99997)
+scale = Vector2(1.7660085, 1.8188785)
+texture = ExtResource("1_x6ivy")

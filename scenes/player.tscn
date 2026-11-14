@@ -19,4 +19,4 @@ scale = Vector2(0.4107542, 0.39819866)
 texture = ExtResource("2_onrkg")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1238061637]
-target_position = Vector2(1000, 0)
+target_position = Vector2(2000, 0)
