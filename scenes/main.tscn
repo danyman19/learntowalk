@@ -35,12 +35,20 @@ offset_right = 53.0
 offset_bottom = 579.0
 
 [node name="return_button" type="Button" parent="." unique_id=1258014923]
-offset_left = 19.0
-offset_top = 643.0
-offset_right = 149.0
-offset_bottom = 674.0
+offset_left = 8.0
+offset_top = 644.0
+offset_right = 138.0
+offset_bottom = 675.0
 text = "Return to Menu"
+
+[node name="remove_button" type="Button" parent="." unique_id=1922888685]
+offset_left = 9.0
+offset_top = 701.0
+offset_right = 125.0
+offset_bottom = 732.0
+text = "Remove Node"
 
 [connection signal="pressed" from="run_button" to="." method="_on_run_button_pressed"]
 [connection signal="pressed" from="stop_button" to="." method="_on_stop_button_pressed"]
 [connection signal="pressed" from="return_button" to="." method="_on_return_button_pressed"]
+[connection signal="pressed" from="remove_button" to="." method="_on_remove_button_pressed"]
