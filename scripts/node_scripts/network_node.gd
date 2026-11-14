@@ -39,7 +39,7 @@ func is_behavior():
 
 func evaluate():
 	if node_type==ENUMS.NODE_TYPE.ALWAYS_ON:
-		return 0.6;
+		return 1;
 	if node_type==ENUMS.NODE_TYPE.VISION:
 		return 0.0
 	if node_type==ENUMS.NODE_TYPE.SENSOR:

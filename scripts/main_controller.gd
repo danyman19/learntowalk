@@ -12,6 +12,7 @@ var level : Node
 var goal : Area2D
 
 var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
+var level2 : PackedScene = preload("res://scenes/levels/level2.tscn")
 var level3 : PackedScene = preload("res://scenes/levels/level3.tscn")
 
 # Called when the node enters the scene tree for the first time.
@@ -21,7 +22,12 @@ func _ready() -> void:
 	player = $player
 	status = $status
 	
-	var level = level3.instantiate()
+	player.reset_player()
+	
+	running = false
+	done = false
+	
+	var level = level2.instantiate()
 	add_child(level)
 	
 	goal = level.get_node("goal")
@@ -33,7 +39,7 @@ func _on_goal_reached() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if running or not done:
+	if running and not done:
 		eval_network()
 		run_behavior(true)
 		status.text = "Running"
@@ -118,3 +124,5 @@ func _on_run_button_pressed() -> void:
 
 func _on_stop_button_pressed() -> void:
 	running = false
+	done = false
+	player.reset_player()
