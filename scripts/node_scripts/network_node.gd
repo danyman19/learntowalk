@@ -33,6 +33,8 @@ func is_behavior():
 func evaluate():
 	if node_type==ENUMS.NODE_TYPE.ALWAYS_ON:
 		return 1.0;
+	if is_behavior():
+		return inputs.max()
 	return 0.0
 
 func setup():
