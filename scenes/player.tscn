@@ -10,13 +10,14 @@ size = Vector2(78, 140)
 script = ExtResource("1_onrkg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=555671181]
-position = Vector2(114, -3)
+position = Vector2(3, -3)
 shape = SubResource("RectangleShape2D_5g3yw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1856191662]
-position = Vector2(108, -193.99997)
+position = Vector2(-368, -523)
 scale = Vector2(0.4107542, 0.39819866)
 texture = ExtResource("2_onrkg")
+centered = false
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1238061637]
 target_position = Vector2(2000, 0)
