@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://gblit56lnqst"]
+
+[ext_resource type="Texture2D" uid="uid://j4xu60c72adp" path="res://icon.svg" id="1_ps7hm"]
+[ext_resource type="PackedScene" uid="uid://eeme3c1qh5bj" path="res://scenes/dead_player.tscn" id="2_ldddd"]
+[ext_resource type="PackedScene" uid="uid://degxqxqsjy7au" path="res://scenes/player.tscn" id="3_go5e1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5m5di"]
+size = Vector2(1558.75, 222)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_go5e1"]
+size = Vector2(173.5, 458)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_elm24"]
+size = Vector2(663, 100)
+
+[node name="death_test" type="Node2D" unique_id=717510683]
+position = Vector2(604, 520)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=720404017]
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=777126379]
+position = Vector2(131.375, -566)
+shape = SubResource("RectangleShape2D_5m5di")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=2067504000]
+position = Vector2(-410, -213)
+shape = SubResource("RectangleShape2D_go5e1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1461515691]
+position = Vector2(-1.5, 40)
+shape = SubResource("RectangleShape2D_elm24")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=750928312]
+position = Vector2(15.499954, 62.000004)
+scale = Vector2(6.8515625, 1.125)
+texture = ExtResource("1_ps7hm")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1923069539]
+position = Vector2(412, -224)
+shape = SubResource("RectangleShape2D_go5e1")
+
+[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D" unique_id=1116182912]
+position = Vector2(-450.00003, -198.99998)
+scale = Vector2(1.980469, 4.171875)
+texture = ExtResource("1_ps7hm")
+
+[node name="Sprite2D3" type="Sprite2D" parent="StaticBody2D" unique_id=883033560]
+position = Vector2(452.00003, -224)
+scale = Vector2(1.980469, 4.171875)
+texture = ExtResource("1_ps7hm")
+
+[node name="deadplayer" parent="." unique_id=2029433955 instance=ExtResource("2_ldddd")]
+position = Vector2(-2, -229)
+
+[node name="player" parent="." unique_id=1035563283 instance=ExtResource("3_go5e1")]
+position = Vector2(-185, -85)

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://eeme3c1qh5bj"]
 
+[ext_resource type="Script" uid="uid://bb33y56s270rm" path="res://scenes/dead_player.gd" id="1_52v75"]
 [ext_resource type="Texture2D" uid="uid://2xm20j4s2h2k" path="res://assets/dead/dead_head.png" id="1_g2j6w"]
 [ext_resource type="Texture2D" uid="uid://d32y86vjdqoqg" path="res://assets/dead/dead_arm.png" id="2_52v75"]
 [ext_resource type="Texture2D" uid="uid://bb3wv8yitd73q" path="res://assets/dead/dead_leg.png" id="3_cb3vg"]
@@ -24,6 +25,7 @@ size = Vector2(16.25, 37)
 size = Vector2(54.01065, 45.624992)
 
 [node name="Node2D" type="Node2D" unique_id=2029433955]
+script = ExtResource("1_52v75")
 
 [node name="head" type="RigidBody2D" parent="." unique_id=1292595800]
 position = Vector2(-3, -44)

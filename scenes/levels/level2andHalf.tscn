@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cdb026u25fis8"]
+[gd_scene format=3 uid="uid://hlo1jqbwvxkq"]
 
 [ext_resource type="Texture2D" uid="uid://j4xu60c72adp" path="res://icon.svg" id="1_1c4py"]
 [ext_resource type="PackedScene" uid="uid://cm3rqamkntb4o" path="res://scenes/goal.tscn" id="2_dxuoh"]
