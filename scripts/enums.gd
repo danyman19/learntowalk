@@ -5,5 +5,8 @@ enum NODE_TYPE{
 	RUN,
 	JUMP,
 	VISION,
-	SENSOR
+	SENSOR,
+	TURN,
+	LIGHT,
+	SWITCH
 }

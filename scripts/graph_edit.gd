@@ -15,7 +15,7 @@ func link(p: Player):
 
 func _ready() -> void:
 	#mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pass
+	pass	
 
 func _process(delta: float) -> void:
 	pass
@@ -35,14 +35,29 @@ func create_node_at_pos(node_type: ENUMS.NODE_TYPE, description: String, positio
 func _drop_data(position: Vector2, data: Variant) -> void:
 	if not _can_drop_data(position, data):
 		return
-	
-	create_node_at_pos(data.get("type"), "", position)
+	var get_description: Dictionary[ENUMS.NODE_TYPE, String] ={
+		ENUMS.NODE_TYPE.RUN:"run",
+		ENUMS.NODE_TYPE.ALWAYS_ON:"always on",
+		ENUMS.NODE_TYPE.VISION:"vision",
+		ENUMS.NODE_TYPE.JUMP:"jump",
+		ENUMS.NODE_TYPE.SENSOR:"sensor",
+		ENUMS.NODE_TYPE.TURN: "turn",
+		ENUMS.NODE_TYPE.LIGHT: "light",
+		ENUMS.NODE_TYPE.SWITCH: "switch"
+	}
+	create_node_at_pos(data.get("type"), get_description[data.get("type")], position)
 
 
 func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
 	connect_node(from_node, from_port, to_node, to_port)
 
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			var hovered = get_viewport().gui_get_hovered_control()
+			if hovered is GraphNode:
+				hovered.queue_free()
+	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 	
@@ -60,3 +75,5 @@ func _gui_input(event: InputEvent) -> void:
 				)
 
 				accept_event()
+			
+			

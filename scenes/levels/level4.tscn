@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b57cl2yoig6w8"]
+
+[ext_resource type="Texture2D" uid="uid://b6m5f8ycfki5e" path="res://assets/backgrounds/level4.png" id="1_eh8f3"]
+[ext_resource type="PackedScene" uid="uid://cm3rqamkntb4o" path="res://scenes/goal.tscn" id="2_4tcl0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4tto5"]
+size = Vector2(1152.25, 61)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3yw"]
+size = Vector2(79, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lrnn3"]
+size = Vector2(108, 125.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yx8vh"]
+size = Vector2(76, 213.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0mq1"]
+size = Vector2(295.5, 29)
+
+[node name="Node" type="Node2D" unique_id=401057353]
+z_index = -10
+position = Vector2(-1, 35)
+
+[node name="Level4" type="Sprite2D" parent="." unique_id=1058708239]
+position = Vector2(575.75, 324.75)
+scale = Vector2(0.48262146, 0.3875899)
+texture = ExtResource("1_eh8f3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1657514061]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1474328236]
+position = Vector2(576.875, 618.5)
+shape = SubResource("RectangleShape2D_4tto5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=2023927124]
+position = Vector2(323, 551)
+shape = SubResource("RectangleShape2D_5g3yw")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=761499101]
+position = Vector2(581, 530)
+shape = SubResource("RectangleShape2D_lrnn3")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=142006157]
+position = Vector2(831, 497)
+shape = SubResource("RectangleShape2D_yx8vh")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1516511778]
+position = Vector2(1008, 441)
+shape = SubResource("RectangleShape2D_d0mq1")
+
+[node name="goal" parent="." unique_id=1595569838 instance=ExtResource("2_4tcl0")]
+position = Vector2(101, -73)

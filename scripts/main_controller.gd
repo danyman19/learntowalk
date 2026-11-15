@@ -2,8 +2,11 @@ extends Node2D
 
 var node_editor : Control
 var graph_edit : GridEditor
+
+var dead : bool
 var running: bool
 var done: bool
+
 var cur_nodes: Dictionary[String, NetworkNode]
 var player : Player
 var status: Label
@@ -12,12 +15,9 @@ var level : Node
 var goal : Area2D
 var spike: Area2D
 
-var level1 : PackedScene = preload("res://scenes/levels/level1.tscn")
-var level2 : PackedScene = preload("res://scenes/levels/level2.tscn")
-var level2andHalf : PackedScene = preload("res://scenes/levels/level2andHalf.tscn")
-var level3 : PackedScene = preload("res://scenes/levels/level3.tscn")
-var levels: Array[PackedScene] = [level1, level2, level3]
 var cur_level : int
+
+var feedback_values := {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,45 +26,68 @@ func _ready() -> void:
 	player = $player
 	status = $status
 	
-	player.reset_player()
-	
-	running = false
-	done = false
-	
 	cur_level = GameManager.selected_level_id
-	var level = levels[cur_level-1].instantiate()
+	var level_path = "res://scenes/levels/level%d.tscn" % GameManager.selected_level_id
+	var level_scene = load(level_path)
+	level = level_scene.instantiate()
+	level.position.y -= 150
 	add_child(level)
 	
 	goal = level.get_node("goal")
-	done = false
-	goal.goal_reached.connect(_on_goal_reached)
+	if goal:
+		goal.goal_reached.connect(_on_goal_reached)
 	
+	var spike_container = level.get_node("spike_container")
+	if spike_container:
+		for child in spike_container.get_children():
+			child.spike_hit.connect(on_spike_hit)
+	var light_container = level.get_node("light_container")
+	if light_container:
+		for child in light_container.get_children():
+			child.link(player)
 	setup_level()
+	_reset()
 
 func setup_level() -> void:
 	graph_edit.link(player)
 	
-	if cur_level==1:
-		graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
-		graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
-	elif cur_level==2:
-		graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
-		graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
-		graph_edit.create_node(ENUMS.NODE_TYPE.JUMP, "jump")
-	elif cur_level==3:
-		graph_edit.create_node(ENUMS.NODE_TYPE.RUN, "run")
-		graph_edit.create_node(ENUMS.NODE_TYPE.ALWAYS_ON, "always on")
-		graph_edit.create_node(ENUMS.NODE_TYPE.JUMP, "jump")
-		graph_edit.create_node(ENUMS.NODE_TYPE.SENSOR, "sensor")
-		graph_edit.create_node(ENUMS.NODE_TYPE.VISION, "vision")
+	var level_nodes: Dictionary[int, Array] = {
+		1: ["run", "always_on"],
+		2: ["jump"],
+		3: ["vision"],
+		4: ["sensor"],
+		5: [],
+		6: [],
+		7: ["turn", "light","switch"]
+	}
 	
+	for num in level_nodes.keys():
+		if cur_level < num:
+			break
+		var types = level_nodes[num]
+		for type in types:
+			if type=="run":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/run").visible=true
+			elif type=="always_on":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/always_on").visible=true
+			elif type=="jump":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/jump").visible=true
+			elif type=="sensor":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/sensor").visible=true
+			elif type=="vision":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/vision").visible=true
+			elif type=="turn":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/turn").visible = true
+			elif type=="switch":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/switch").visible = true
 	
 
 func _on_goal_reached() -> void:
 	done = true
 	
 func on_spike_hit() -> void:
-	done=true
+	done = true
+	dead = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -76,11 +99,15 @@ func _process(delta: float) -> void:
 		run_behavior(false)
 		status.text = "Stopped"
 		if done:
-			status.text = "YOU WON!!!"
+			if dead:
+				status.text = "you died :( try again"
+			else:
+				status.text = "YOU WON!!!"
 
 func run_behavior(go: bool) -> void:
 	var run_node : NetworkNode = cur_nodes.get("run")
 	var jump_node : NetworkNode = cur_nodes.get("jump")
+	var turn_node : NetworkNode = cur_nodes.get("turn")
 	
 	if run_node:
 		if not go:
@@ -92,6 +119,11 @@ func run_behavior(go: bool) -> void:
 			player.jump = false
 		else:
 			player.jump = jump_node.output==1.0
+	if turn_node:
+		if not go:
+			player.turn = false
+		else:
+			player.turn = turn_node.output==1.0
 
 func eval_network() -> void:
 	var edges = graph_edit.get_connection_list()
@@ -106,13 +138,41 @@ func eval_network() -> void:
 			nodes[child.name] = child
 			adjacency[child.name] = []
 			indegree[child.name] = 0
+
 			child.inputs.clear()
+			for i in range(child.get_input_port_count()):
+				child.inputs.append([])
+
+			# Reset feedback detection.
+			child.has_feedback = false
+
 			cur_nodes[child.description.text] = child
 
 	# Build graph.
 	for edge in edges:
 		adjacency[edge.from_node].append(edge)
-		indegree[edge.to_node] += 1
+
+		# Detect output -> own gate connections.
+		if edge.from_node == edge.to_node:
+			if edge.from_port == 0 and edge.to_port == 0:
+				nodes[edge.from_node].has_feedback = true
+		else:
+			indegree[edge.to_node] += 1
+
+	# Restore previous feedback values.
+	for edge in edges:
+		if edge.from_node == edge.to_node:
+			if edge.from_port == 0 and edge.to_port == 0:
+				var key = str(
+					edge.from_node, "_",
+					edge.from_port, "_",
+					edge.to_port
+				)
+
+				var target: NetworkNode = nodes[edge.to_node]
+				target.inputs[edge.to_port].append(
+					feedback_values.get(key, 0.0)
+				)
 
 	# Find starting nodes.
 	var queue := []
@@ -128,30 +188,206 @@ func eval_network() -> void:
 		var current_name = queue[index]
 		index += 1
 
-		var current_node : NetworkNode = nodes[current_name]
+		var current_node: NetworkNode = nodes[current_name]
+
 		var result = current_node.evaluate()
-		if not result:
-			result = 0
-		#print("evaluating ", current_node.description.text)
+		if result == null:
+			result = 0.0
+
 		current_node.output = result
-		
-		
+
 		# Propagate values.
 		for edge in adjacency[current_name]:
-			var target = nodes[edge.to_node]
-			
-			#target.inputs[edge.to_port] = result
-			target.inputs.append(result)
-	
-			indegree[edge.to_node] -= 1
+			var target: NetworkNode = nodes[edge.to_node]
 
-			if indegree[edge.to_node] == 0:
-				queue.append(edge.to_node)
+			if edge.from_node == edge.to_node:
+				if edge.from_port == 0 and edge.to_port == 0:
+					var key = str(
+						edge.from_node, "_",
+						edge.from_port, "_",
+						edge.to_port
+					)
+
+					# Save output for the next execution.
+					feedback_values[key] = result
+			else:
+				target.inputs[edge.to_port].append(result)
+
+				indegree[edge.to_node] -= 1
+
+				if indegree[edge.to_node] == 0:
+					queue.append(edge.to_node)
 
 func _on_run_button_pressed() -> void:
 	running = true
 
 func _on_stop_button_pressed() -> void:
+	_reset()
+
+func _reset() -> void:
 	running = false
 	done = false
+	dead = false
 	player.reset_player()
+	goal.reset_goal()
+	
+	feedback_values.clear()
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			child.has_feedback = false
+			child.is_held = false
+			child.output = 0.0
+			child.inputs.clear()
+	
+	var falling_block_container = level.get_node("falling_block_container")
+	if falling_block_container:
+		for child in falling_block_container.get_children():
+			child.reset_block()
+
+func _on_return_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/lobby.tscn")
+
+
+func _on_remove_button_pressed():
+	for child in graph_edit.get_children():
+		if child is GraphNode:
+			if child.is_selected():
+				cur_nodes.erase(child.description.text)
+				child.queue_free()
+
+
+func _on_load_button_pressed() -> void:
+	load_network()
+	_reset()
+
+
+func _on_save_button_pressed() -> void:
+	save_network()
+
+func load_network() -> void:
+	var path = "user://saved_network.json"
+
+	if not FileAccess.file_exists(path):
+		push_error("No saved network found!")
+		return
+
+	# Read JSON.
+	var file = FileAccess.open(path, FileAccess.READ)
+
+	if file == null:
+		push_error("Could not open saved network!")
+		return
+
+	var json = JSON.new()
+	var error = json.parse(file.get_as_text())
+	file.close()
+
+	if error != OK:
+		push_error("Invalid network save file!")
+		return
+
+	var save_data = json.data
+
+	# Clear old connections.
+	graph_edit.clear_connections()
+	
+	cur_nodes.clear()
+
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			child.free()
+	
+	# Delete old nodes.
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			child.free()
+
+	# Clear feedback state.
+	feedback_values.clear()
+
+	# Recreate nodes.
+	for node_data in save_data["nodes"]:
+		var packed_scene = load(node_data["scene_path"]) as PackedScene
+
+		if packed_scene == null:
+			push_error("Could not load scene: " + node_data["scene_path"])
+			continue
+
+		var new_node: NetworkNode = packed_scene.instantiate()
+
+		new_node.name = node_data["name"]
+
+		graph_edit.add_child(new_node)
+
+		# Initialize node references and properties.
+		new_node.init(
+			0,
+			node_data["node_type"],
+			node_data["description"],
+			player
+		)
+
+		new_node.position_offset = Vector2(
+			node_data["position_x"],
+			node_data["position_y"]
+		)
+
+	# Recreate connections.
+	for connection in save_data["connections"]:
+		var error_code = graph_edit.connect_node(
+			connection["from_node"],
+			connection["from_port"],
+			connection["to_node"],
+			connection["to_port"]
+		)
+
+		if error_code != OK:
+			push_warning("Could not restore a connection!")
+	
+	cur_nodes.clear()
+
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			cur_nodes[child.description.text] = child
+	print("Network loaded!")
+	
+func save_network() -> void:
+	var save_data = {
+		"nodes": [],
+		"connections": []
+	}
+
+	# Save all NetworkNodes.
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			var node_data = {
+				"name": str(child.name),
+				"scene_path": child.scene_file_path,
+				"node_type": child.node_type,
+				"description": child.description.text,
+				"position_x": child.position_offset.x,
+				"position_y": child.position_offset.y
+			}
+
+			save_data["nodes"].append(node_data)
+
+	# Save all connections.
+	for edge in graph_edit.get_connection_list():
+		save_data["connections"].append({
+			"from_node": str(edge.from_node),
+			"from_port": edge.from_port,
+			"to_node": str(edge.to_node),
+			"to_port": edge.to_port
+		})
+
+	# Write JSON.
+	var file = FileAccess.open("user://saved_network.json", FileAccess.WRITE)
+
+	if file == null:
+		push_error("Could not save network!")
+		return
+
+	file.store_string(JSON.stringify(save_data, "\t"))
+	file.close()
+
+	print("Network saved!")

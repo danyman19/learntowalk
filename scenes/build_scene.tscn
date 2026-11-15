@@ -2,42 +2,109 @@
 
 [ext_resource type="Script" uid="uid://b5l0amnnwuvid" path="res://scripts/node_editor.gd" id="1_74cor"]
 [ext_resource type="Script" uid="uid://chv7c1couf74g" path="res://scripts/graph_edit.gd" id="2_atyy8"]
-[ext_resource type="Script" uid="uid://c7bh0bibepgm0" path="res://scripts/add_node_button.gd" id="2_uawrb"]
+[ext_resource type="Script" uid="uid://c7bh0bibepgm0" path="res://scripts/add_node_button.gd" id="3_atyy8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbc4o"]
+bg_color = Color(0.22094142, 0.22094142, 0.22094133, 1)
 
 [node name="build_scene" type="Node2D" unique_id=2039482883]
 
 [node name="node_editor" type="Control" parent="." unique_id=885896773]
 layout_mode = 3
 anchors_preset = 0
+offset_top = -55.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = -15.0
 script = ExtResource("1_74cor")
 
 [node name="graph_edit" type="GraphEdit" parent="node_editor" unique_id=453008475]
 layout_mode = 0
-offset_left = 331.0
-offset_top = 1.0
-offset_right = 1151.0
-offset_bottom = 647.0
+offset_left = 281.0
+offset_top = 478.0
+offset_right = 1170.0
+offset_bottom = 713.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rbc4o")
 snapping_enabled = false
+minimap_enabled = false
+show_menu = false
 script = ExtResource("2_atyy8")
 
 [node name="panel" type="PanelContainer" parent="node_editor" unique_id=1852458247]
 layout_mode = 0
-offset_right = 329.0
-offset_bottom = 643.0
+offset_top = 478.0
+offset_right = 164.0
+offset_bottom = 735.0
 
 [node name="vbox" type="VBoxContainer" parent="node_editor/panel" unique_id=1441043339]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="node_editor/panel/vbox" unique_id=811112853]
 layout_mode = 2
-text = "Welcome to daniels fun level creator"
+text = "Network Creator"
 
-[node name="add_node_button" type="Button" parent="node_editor/panel/vbox" unique_id=1588352555]
+[node name="Panel" type="PanelContainer" parent="node_editor" unique_id=1228518556]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 478.0
+offset_right = 282.0
+offset_bottom = 734.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="node_editor/Panel" unique_id=1808358422]
+custom_maximum_size = Vector2(-1, 150)
 layout_mode = 2
-text = "Add node"
-script = ExtResource("2_uawrb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer" unique_id=2040330408]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=1194458227]
+layout_mode = 2
+text = "Nodes"
+
+[node name="always_on" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=30988582]
+layout_mode = 2
+text = "Always On"
+script = ExtResource("3_atyy8")
+
+[node name="vision" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=970561456]
+layout_mode = 2
+text = "Vision"
+script = ExtResource("3_atyy8")
+type = 3
+
+[node name="run" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=1847058206]
+layout_mode = 2
+text = "Run"
+script = ExtResource("3_atyy8")
+type = 1
+
+[node name="jump" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=776644793]
+layout_mode = 2
+text = "Jump"
+script = ExtResource("3_atyy8")
+type = 2
+
+[node name="sensor" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=385819152]
+layout_mode = 2
+text = "Sensor"
+script = ExtResource("3_atyy8")
+type = 4
+
+[node name="turn" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=269532358]
+layout_mode = 2
+text = "Turn"
+script = ExtResource("3_atyy8")
+type = 5
+
+[node name="light" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=157097023]
+layout_mode = 2
+text = "Light"
+script = ExtResource("3_atyy8")
+type = 6
+
+[node name="switch" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=188547342]
+layout_mode = 2
+text = "Switch"
+script = ExtResource("3_atyy8")
+type = 7
 
 [connection signal="connection_request" from="node_editor/graph_edit" to="node_editor/graph_edit" method="_on_connection_request"]
-[connection signal="pressed" from="node_editor/panel/vbox/add_node_button" to="node_editor" method="_on_add_node_button_pressed"]

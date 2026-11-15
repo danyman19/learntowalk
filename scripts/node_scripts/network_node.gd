@@ -7,7 +7,10 @@ var value: Label
 var sensor_line: Label
 var is_greater: bool
 
-var inputs: Array[float]
+var has_feedback := false
+var is_held := false
+
+var inputs: Array[Array]
 var output: float
 
 var player: Player
@@ -32,32 +35,51 @@ func init(id, type, text, p) -> void:
 	description.text = text
 	value.text = "0"
 	
+	is_held = false
+	has_feedback = false
+	
 	setup_slots()
 	setup_UI()
 
 func is_input():
-	return node_type==ENUMS.NODE_TYPE.ALWAYS_ON || node_type==ENUMS.NODE_TYPE.VISION
+	return node_type==ENUMS.NODE_TYPE.ALWAYS_ON || node_type==ENUMS.NODE_TYPE.VISION||node_type==ENUMS.NODE_TYPE.LIGHT
 func is_behavior():
-	return node_type==ENUMS.NODE_TYPE.RUN||node_type==ENUMS.NODE_TYPE.JUMP
+	return node_type==ENUMS.NODE_TYPE.RUN||node_type==ENUMS.NODE_TYPE.JUMP||node_type==ENUMS.NODE_TYPE.TURN
 
 func evaluate():
 	if node_type==ENUMS.NODE_TYPE.ALWAYS_ON:
 		return 1;
 	if node_type==ENUMS.NODE_TYPE.VISION:
 		return player.get_vision()
+	if node_type==ENUMS.NODE_TYPE.LIGHT:
+		return player.get_light()
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
-		if not inputs.max():
+		if inputs[0].size()==0:
 			return 0.0
 		var slider:HSlider = get_node("vbox/sensor_slider")
-		var res = inputs.max()<slider.value/100
+		var res = inputs[0].max()<slider.value/100
 		if is_greater:
-			res = inputs.max()>slider.value/100
+			res = inputs[0].max()>slider.value/100
 		if res:
 			return 1.0
 		else:
 			return 0.0
+	if node_type == ENUMS.NODE_TYPE.SWITCH:
+		if inputs[0].is_empty() or inputs[1].is_empty():
+			return 0.0
+
+		var left = inputs[0].max()
+		var right = inputs[1].max()
+
+		if has_feedback:
+			if left == 1.0:
+				is_held = true
+
+			return right if is_held else 0.0
+
+		return right if left == 1.0 else 0.0
 	if is_behavior():
-		return inputs.max()
+		return inputs[0].max()
 	return 0.0
 
 func setup_slots():
@@ -73,9 +95,16 @@ func setup_slots():
 		true, 0, Color.WHITE)
 	else:
 		title = "Middle node"
-		set_slot(0,
-		true, 0, Color.WHITE,
-		true, 0, Color.WHITE)
+		
+		if node_type==ENUMS.NODE_TYPE.SWITCH:
+			$testing.visible = true
+			set_slot(0, true, 0, Color.WHITE, false, 0, Color.WHITE)
+			#set_slot(1, true, 0, Color.WHITE, false, 0, Color.WHITE)
+			set_slot(1, true, 0, Color.WHITE, true, 0, Color.WHITE)
+		else:
+			set_slot(0, true, 0, Color.WHITE, true, 0, Color.WHITE)
+		
+		
 
 func setup_UI():
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
