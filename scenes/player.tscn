@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://degxqxqsjy7au"]
 
-[ext_resource type="Script" uid="uid://d01xnq53cclb1" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://d01xnq53cclb1" path="res://scripts/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://c0jwnpw03i64h" path="res://assets/robot.png" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3yw"]

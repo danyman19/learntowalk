@@ -39,6 +39,10 @@ func _ready() -> void:
 	if spike_container:
 		for child in spike_container.get_children():
 			child.spike_hit.connect(on_spike_hit)
+	var light_container = level.get_node("light_container")
+	if light_container:
+		for child in light_container.get_children():
+			child.link(player)
 	setup_level()
 	_reset()
 
@@ -47,23 +51,33 @@ func setup_level() -> void:
 	
 	var level_nodes: Dictionary[int, Array] = {
 		1: ["run", "always_on"],
-		2: ["run","always_on","jump"],
-		3: ["run","always_on","jump","sensor","vision"],
-		4: ["run","always_on","jump","sensor","vision"],
-		5: ["run","always_on","jump","sensor","vision"]
+		2: ["jump"],
+		3: ["vision"],
+		4: ["sensor"],
+		5: [],
+		6: [],
+		7: ["turn", "light","switch"]
 	}
 	
-	for type in level_nodes[cur_level]:
-		if type=="run":
-			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/run").visible=true
-		elif type=="always_on":
-			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/always_on").visible=true
-		elif type=="jump":
-			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/jump").visible=true
-		elif type=="sensor":
-			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/sensor").visible=true
-		elif type=="vision":
-			node_editor.get_node("Panel/ScrollContainer/VBoxContainer/vision").visible=true
+	for num in level_nodes.keys():
+		if cur_level < num:
+			break
+		var types = level_nodes[num]
+		for type in types:
+			if type=="run":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/run").visible=true
+			elif type=="always_on":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/always_on").visible=true
+			elif type=="jump":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/jump").visible=true
+			elif type=="sensor":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/sensor").visible=true
+			elif type=="vision":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/vision").visible=true
+			elif type=="turn":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/turn").visible = true
+			elif type=="switch":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/switch").visible = true
 	
 
 func _on_goal_reached() -> void:
@@ -91,6 +105,7 @@ func _process(delta: float) -> void:
 func run_behavior(go: bool) -> void:
 	var run_node : NetworkNode = cur_nodes.get("run")
 	var jump_node : NetworkNode = cur_nodes.get("jump")
+	var turn_node : NetworkNode = cur_nodes.get("turn")
 	
 	if run_node:
 		if not go:
@@ -102,6 +117,11 @@ func run_behavior(go: bool) -> void:
 			player.jump = false
 		else:
 			player.jump = jump_node.output==1.0
+	if turn_node:
+		if not go:
+			player.turn = false
+		else:
+			player.turn = turn_node.output==1.0
 
 func eval_network() -> void:
 	var edges = graph_edit.get_connection_list()
@@ -116,7 +136,12 @@ func eval_network() -> void:
 			nodes[child.name] = child
 			adjacency[child.name] = []
 			indegree[child.name] = 0
+
+			# Create one array for each input port.
 			child.inputs.clear()
+			for i in range(child.get_input_port_count()):
+				child.inputs.append([])
+
 			cur_nodes[child.description.text] = child
 
 	# Build graph.
@@ -138,21 +163,21 @@ func eval_network() -> void:
 		var current_name = queue[index]
 		index += 1
 
-		var current_node : NetworkNode = nodes[current_name]
+		var current_node: NetworkNode = nodes[current_name]
+
 		var result = current_node.evaluate()
 		if not result:
 			result = 0
-		#print("evaluating ", current_node.description.text)
+
 		current_node.output = result
-		
-		
-		# Propagate values.
+
+		# Propagate values to the correct input ports.
 		for edge in adjacency[current_name]:
-			var target = nodes[edge.to_node]
-			
-			#target.inputs[edge.to_port] = result
-			target.inputs.append(result)
-	
+			var target: NetworkNode = nodes[edge.to_node]
+
+			# Store the result in the appropriate input port.
+			target.inputs[edge.to_port].append(result)
+
 			indegree[edge.to_node] -= 1
 
 			if indegree[edge.to_node] == 0:
@@ -169,6 +194,7 @@ func _reset() -> void:
 	done = false
 	dead = false
 	player.reset_player()
+	goal.reset_goal()
 	
 	var falling_block_container = level.get_node("falling_block_container")
 	if falling_block_container:
