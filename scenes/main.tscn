@@ -142,6 +142,7 @@ scale = Vector2(0.2067207, 0.058212686)
 texture = ExtResource("7_tipki")
 
 [node name="save_button" type="Button" parent="." unique_id=1275066602]
+visible = false
 offset_left = 19.0
 offset_top = 599.0
 offset_right = 63.0
@@ -149,11 +150,11 @@ offset_bottom = 630.0
 text = "Save"
 
 [node name="load_button" type="Button" parent="." unique_id=1577862922]
-offset_left = 79.0
-offset_top = 598.0
-offset_right = 125.0
-offset_bottom = 629.0
-text = "Load"
+offset_left = 11.0
+offset_top = 592.0
+offset_right = 131.0
+offset_bottom = 623.0
+text = "Load solution"
 
 [node name="win_screen" type="Panel" parent="." unique_id=1220624674]
 z_index = 4096

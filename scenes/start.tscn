@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://on5oydwxbyxw"]
+
+[ext_resource type="Texture2D" uid="uid://cgflq0pc426at" path="res://assets/main_menu.png" id="1_jaeev"]
+[ext_resource type="Script" uid="uid://by68xkpx5b74g" path="res://scenes/button.gd" id="2_u80x2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5g3yw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tto5"]
+bg_color = Color(0, 0, 0, 0.1764706)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrnn3"]
+bg_color = Color(1, 1, 1, 0.21176471)
+
+[node name="Node2D" type="Node2D" unique_id=901228487]
+
+[node name="start_screen" type="Sprite2D" parent="." unique_id=1840368463]
+position = Vector2(606.00006, 354.00003)
+scale = Vector2(0.6338763, 0.6338763)
+texture = ExtResource("1_jaeev")
+
+[node name="start_button" type="Button" parent="." unique_id=1374872565]
+z_index = 1
+offset_left = 322.0
+offset_top = 408.0
+offset_right = 819.0
+offset_bottom = 562.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_5g3yw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4tto5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lrnn3")
+script = ExtResource("2_u80x2")
+
+[connection signal="pressed" from="start_button" to="start_button" method="_on_pressed"]

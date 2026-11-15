@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bbflumkh4pn6x"]
 
 [ext_resource type="Script" uid="uid://c0ye86tc8dgi2" path="res://scripts/node_scripts/network_node.gd" id="1_2msew"]
+[ext_resource type="Texture2D" uid="uid://c68q337qf1nld" path="res://assets/white_circle_15.png" id="1_322bw"]
 [ext_resource type="Texture2D" uid="uid://crhtgb2ff02kd" path="res://assets/nodes/jump_node.png" id="2_j0sgu"]
 [ext_resource type="Texture2D" uid="uid://cr6gkxjdgwaga" path="res://assets/nodes/run_node.png" id="2_riwyg"]
 [ext_resource type="Texture2D" uid="uid://ogmkmsayt0sx" path="res://assets/nodes/turn_node.png" id="4_22otf"]
@@ -25,6 +26,7 @@ offset_top = 288.0
 offset_right = 665.0
 offset_bottom = 662.0
 mouse_filter = 1
+theme_override_icons/port = ExtResource("1_322bw")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_j0sgu")
 title = "hello world"
 slot/0/left_enabled = false

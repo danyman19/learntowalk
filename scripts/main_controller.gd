@@ -104,7 +104,9 @@ func _process(delta: float) -> void:
 		eval_network()
 		run_behavior(true)
 		status.text = "Running"
+		graph_edit.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	else:
+		graph_edit.mouse_filter = Control.MOUSE_FILTER_STOP
 		run_behavior(false)
 		status.text = "Stopped"
 		if done:
@@ -238,6 +240,7 @@ func eval_network() -> void:
 func _on_run_button_pressed() -> void:
 	running = true
 	was_running = true
+	$tutorial.visible = false
 
 func _on_stop_button_pressed() -> void:
 	_reset()
