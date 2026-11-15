@@ -12,6 +12,14 @@ var real_dir: float
 var last_turn: bool
 var ray : RayCast2D
 var turn_requested: bool = false
+<<<<<<< Updated upstream
+=======
+var dead: bool = false
+@onready var sprite = $Sprite2D
+>>>>>>> Stashed changes
+
+@export var dead_scene: PackedScene
+var corpse
 
 func _ready():
 	ray = $RayCast2D
@@ -43,6 +51,11 @@ func _process(delta: float) -> void:
 
 
 func reset_player() -> void:
+	if corpse:
+		corpse.queue_free()
+
+	dead = false
+	visible = true
 	var level = GameManager.selected_level_id
 	turn_requested = false
 	moving_dir = 1.0
@@ -55,6 +68,13 @@ func reset_player() -> void:
 		position = Vector2(54, 200)
 	else:
 		position = Vector2(54, 100)
+	
+	$CollisionShape2D.set_deferred("disabled", false)
+
+		
+	
+	velocity.x = 0
+	velocity.y = 0
 
 func reset_raycast() -> void:
 	if real_dir == 1.0:
@@ -63,6 +83,10 @@ func reset_raycast() -> void:
 		ray.target_position.x = -abs(ray.target_position.x)
 
 func _physics_process(delta: float) -> void:
+	
+	if dead:
+		return
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -90,11 +114,45 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * SPEED
 		
-	elif is_on_floor():
-		if run:
-			velocity.x = real_dir * SPEED
-		else:
-			velocity.x = move_toward(velocity.x, 0, SPEED)
+	elif run:
+		velocity.x = real_dir * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+	
+	move_and_slide()
+	
+func die():
+	if dead:
+		return
+
+	dead = true
+	visible = false
+
+	# Disable the player's collision shape.
+	$CollisionShape2D.set_deferred("disabled", true)
+
+	var old_pos = position
+	#global_position.x = -500
+
+	
+	corpse = dead_scene.instantiate()
+
+	# Apply scaling BEFORE adding the corpse to the scene tree.
+	corpse.set_corpse_scale(0.5)
+	corpse.position = old_pos
+	
+	get_parent().add_child(corpse)
+
+	corpse.explode()
+	
+	var level = GameManager.selected_level_id
+	if level==3:
+		position = Vector2(54,500)
+	elif level==10:
+		position = Vector2(54, 200)
+	else:
+		position = Vector2(54, 100)
+	
 	
 
-	move_and_slide()
+	
