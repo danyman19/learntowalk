@@ -62,6 +62,10 @@ func setup_level() -> void:
 		8: ["light", "switch"]
 	}
 	
+	#print(cur_level)
+	if cur_level==6:
+		node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer8/").visible = true
+	
 	for num in level_nodes.keys():
 		if cur_level < num:
 			break
@@ -267,7 +271,6 @@ func _on_remove_button_pressed():
 		if child is GraphNode and child.is_selected():
 			cur_nodes.erase(child.title)
 			child.queue_free()
-
 
 func _on_load_button_pressed() -> void:
 	load_network()

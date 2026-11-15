@@ -49,6 +49,7 @@ func init(id, type, text, p, is_g = false) -> void:
 	value = $vbox/value
 	sensor_line = $vbox/sensor_line
 	cur_texture = $TextureRect
+	overlay = $TextureRect/TextureProgressBar
 	
 	node_type = type
 	title = text

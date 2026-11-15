@@ -19,8 +19,6 @@ var dead: bool = false
 @export var dead_scene: PackedScene
 var corpse
 
-@onready var sprite = $Sprite2D
-
 
 func _ready():
 	ray = $RayCast2D
