@@ -1,6 +1,79 @@
 [gd_scene format=3 uid="uid://bcrkkgeyieu1n"]
 
 [ext_resource type="Script" uid="uid://cm17qyi4adyjf" path="res://scripts/level_buttons.gd" id="1_o1atq"]
+[ext_resource type="Texture2D" uid="uid://dtb5a1hkhbsne" path="res://assets/backgrounds/level_select.png" id="2_5gu6x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gu6x"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q60fs"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.43134016, 0.4313403, 0.43133986, 0.23921569)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nqcc7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.19215687)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pc087"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apkv3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.1764706)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omrgh"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.21176471)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [node name="Node2D" type="Node2D" unique_id=498343023]
 
@@ -10,11 +83,131 @@ offset_top = 105.0
 offset_right = 861.0
 offset_bottom = 485.0
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1535751391]
-layout_mode = 2
-text = "Welcome to LEARN TO WALK
-You control a robot to get to the end with a network or nodes"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=374856669]
-layout_mode = 2
+[node name="HBoxContainer" type="Node2D" parent="VBoxContainer" unique_id=956623068]
 script = ExtResource("1_o1atq")
+
+[node name="level_1" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1428958988]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 55.0
+offset_top = 77.0
+offset_right = 155.0
+offset_bottom = 177.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_5gu6x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_q60fs")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nqcc7")
+
+[node name="level_2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1468949093]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 239.0
+offset_top = 76.0
+offset_right = 339.0
+offset_bottom = 176.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_3" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=340140090]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 421.0
+offset_top = 78.0
+offset_right = 521.0
+offset_bottom = 178.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_4" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=5500940]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 599.0
+offset_top = 77.0
+offset_right = 699.0
+offset_bottom = 177.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_5" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=373576392]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 56.0
+offset_top = 258.0
+offset_right = 156.0
+offset_bottom = 358.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_6" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1079957863]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 240.0
+offset_top = 257.0
+offset_right = 340.0
+offset_bottom = 357.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_7" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1764049334]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 420.0
+offset_top = 261.0
+offset_right = 520.0
+offset_bottom = 361.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_8" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1250441817]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 597.0
+offset_top = 257.0
+offset_right = 697.0
+offset_bottom = 357.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_9" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=467573419]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 55.0
+offset_top = 432.0
+offset_right = 155.0
+offset_bottom = 532.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_10" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=439667828]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 238.0
+offset_top = 433.0
+offset_right = 338.0
+offset_bottom = 533.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_11" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=215208502]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 420.0
+offset_top = 438.0
+offset_right = 520.0
+offset_bottom = 538.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="level_12" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1410844351]
+custom_minimum_size = Vector2(100, 100)
+offset_left = 597.0
+offset_top = 434.0
+offset_right = 697.0
+offset_bottom = 534.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pc087")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_apkv3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_omrgh")
+
+[node name="LevelSelect" type="Sprite2D" parent="." unique_id=556727744]
+z_index = -10
+position = Vector2(577, 359)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_5gu6x")
