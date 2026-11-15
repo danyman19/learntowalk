@@ -20,7 +20,21 @@ slot/0/right_type = 0
 slot/0/right_color = Color(1, 1, 1, 1)
 slot/0/right_icon = null
 slot/0/draw_stylebox = true
+slot/1/left_enabled = false
+slot/1/left_type = 0
+slot/1/left_color = Color(1, 1, 1, 1)
+slot/1/left_icon = null
+slot/1/right_enabled = false
+slot/1/right_type = 0
+slot/1/right_color = Color(1, 1, 1, 1)
+slot/1/right_icon = null
+slot/1/draw_stylebox = true
 script = ExtResource("1_2msew")
+
+[node name="testing" type="Label" parent="." unique_id=1907156035]
+visible = false
+layout_mode = 2
+text = "<-"
 
 [node name="vbox" type="VBoxContainer" parent="." unique_id=12192933]
 layout_mode = 2

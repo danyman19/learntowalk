@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cp06l2x8lnl7o"]
+
+[ext_resource type="Script" uid="uid://ddaq4kxqi6ntf" path="res://scenes/level_assets/falling_block.gd" id="1_4qec2"]
+[ext_resource type="Texture2D" uid="uid://j4xu60c72adp" path="res://icon.svg" id="2_7uk27"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4tto5"]
+size = Vector2(164, 31.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmvkm"]
+size = Vector2(143, 63.5)
+
+[node name="falling_block" type="StaticBody2D" unique_id=1913735808]
+script = ExtResource("1_4qec2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1682009999]
+position = Vector2(404, 430)
+scale = Vector2(1.25, 0.2734375)
+texture = ExtResource("2_7uk27")
+
+[node name="collision_shape" type="CollisionShape2D" parent="." unique_id=1989685846]
+position = Vector2(402, 432)
+shape = SubResource("RectangleShape2D_4tto5")
+
+[node name="detection_area" type="Area2D" parent="." unique_id=1705811171]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area" unique_id=710861022]
+position = Vector2(401.5, 427.25)
+shape = SubResource("RectangleShape2D_qmvkm")
