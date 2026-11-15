@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://eeme3c1qh5bj"]
+
+[ext_resource type="Texture2D" uid="uid://2xm20j4s2h2k" path="res://assets/dead/dead_head.png" id="1_g2j6w"]
+[ext_resource type="Texture2D" uid="uid://d32y86vjdqoqg" path="res://assets/dead/dead_arm.png" id="2_52v75"]
+[ext_resource type="Texture2D" uid="uid://bb3wv8yitd73q" path="res://assets/dead/dead_leg.png" id="3_cb3vg"]
+[ext_resource type="Texture2D" uid="uid://ibsohhma8jxd" path="res://assets/dead/dead_body.png" id="4_2wvsg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_elm24"]
+size = Vector2(84.25, 61.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3jhya"]
+size = Vector2(37.5, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7c0ec"]
+size = Vector2(37.5, 12)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vfq1u"]
+load_path = "res://.godot/imported/dead_arm.png-4cd7bbe38a856530c52168aa50a5eb46.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vku5x"]
+size = Vector2(16.25, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6x85"]
+size = Vector2(54.01065, 45.624992)
+
+[node name="Node2D" type="Node2D" unique_id=2029433955]
+
+[node name="head" type="RigidBody2D" parent="." unique_id=1292595800]
+position = Vector2(-3, -44)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="head" unique_id=39409659]
+position = Vector2(-0.125, 0.49999237)
+shape = SubResource("RectangleShape2D_elm24")
+
+[node name="Sprite2D" type="Sprite2D" parent="head" unique_id=735695637]
+position = Vector2(-6, -11.75)
+scale = Vector2(0.38709676, 0.43617022)
+texture = ExtResource("1_g2j6w")
+
+[node name="leftarm" type="RigidBody2D" parent="." unique_id=573937191]
+position = Vector2(-40, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="leftarm" unique_id=910394209]
+shape = SubResource("RectangleShape2D_3jhya")
+
+[node name="Sprite2D" type="Sprite2D" parent="leftarm" unique_id=1294077306]
+position = Vector2(-3.695488e-06, -1.1920929e-06)
+scale = Vector2(0.38709676, 0.43617022)
+texture = ExtResource("2_52v75")
+offset = Vector2(10.3333435, 6.8780518)
+
+[node name="rightarm" type="RigidBody2D" parent="." unique_id=14107433]
+position = Vector2(47, -3)
+scale = Vector2(-1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rightarm" unique_id=1210507627]
+shape = SubResource("RectangleShape2D_7c0ec")
+
+[node name="Sprite2D" type="Sprite2D" parent="rightarm" unique_id=684680475]
+position = Vector2(-3.695488e-06, -1.1920929e-06)
+scale = Vector2(0.387, -0.436)
+texture = SubResource("CompressedTexture2D_vfq1u")
+offset = Vector2(10.3333435, 6.8780518)
+
+[node name="leftleg" type="RigidBody2D" parent="." unique_id=1515516271]
+position = Vector2(-8, 49)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="leftleg" unique_id=155643807]
+shape = SubResource("RectangleShape2D_vku5x")
+
+[node name="Sprite2D" type="Sprite2D" parent="leftleg" unique_id=1602479260]
+position = Vector2(-3.695488e-06, -4.000001)
+scale = Vector2(0.387, 0.436)
+texture = ExtResource("3_cb3vg")
+offset = Vector2(10.3333435, 6.8780518)
+
+[node name="body" type="RigidBody2D" parent="." unique_id=482389086]
+position = Vector2(5, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="body" unique_id=1631232966]
+position = Vector2(-0.22267151, -0.27151108)
+shape = SubResource("RectangleShape2D_a6x85")
+
+[node name="Sprite2D" type="Sprite2D" parent="body" unique_id=603545972]
+position = Vector2(16.772005, 11.915993)
+scale = Vector2(0.4297873, 0.42978725)
+texture = ExtResource("4_2wvsg")
+offset = Vector2(-39.915024, -35.868877)
+
+[node name="rightleg" type="RigidBody2D" parent="." unique_id=989364409]
+position = Vector2(22, 50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rightleg" unique_id=1145759522]
+shape = SubResource("RectangleShape2D_vku5x")
+
+[node name="Sprite2D" type="Sprite2D" parent="rightleg" unique_id=1771451763]
+position = Vector2(-3.695488e-06, -4.000001)
+scale = Vector2(0.387, 0.436)
+texture = ExtResource("3_cb3vg")
+offset = Vector2(10.3333435, 6.8780518)
