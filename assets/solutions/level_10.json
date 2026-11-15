@@ -1,0 +1,115 @@
+{
+	"connections": [
+		{
+			"from_node": "GraphNode",
+			"from_port": 0,
+			"to_node": "_GraphNode_68",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_74",
+			"from_port": 0,
+			"to_node": "_GraphNode_94",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_94",
+			"from_port": 0,
+			"to_node": "_GraphNode_82",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_78",
+			"from_port": 0,
+			"to_node": "_GraphNode_82",
+			"to_port": 1
+		},
+		{
+			"from_node": "_GraphNode_82",
+			"from_port": 0,
+			"to_node": "_GraphNode_82",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_82",
+			"from_port": 0,
+			"to_node": "_GraphNode_89",
+			"to_port": 0
+		}
+	],
+	"nodes": [
+		{
+			"is_greater": false,
+			"name": "GraphNode",
+			"node_type": 0,
+			"position_x": 25.2057437896729,
+			"position_y": -55.9076156616211,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "always on"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_78",
+			"node_type": 0,
+			"position_x": 476.859924316406,
+			"position_y": 162.362777709961,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "always on"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_82",
+			"node_type": 7,
+			"position_x": 710.739501953125,
+			"position_y": 33.2705268859863,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "switch"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_89",
+			"node_type": 2,
+			"position_x": 985.711730957031,
+			"position_y": 47.8328247070313,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "jump"
+		},
+		{
+			"is_greater": true,
+			"name": "_GraphNode_94",
+			"node_type": 4,
+			"position_x": 540.908630371094,
+			"position_y": -85.0165100097656,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 66.0,
+			"title": "sensor"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_74",
+			"node_type": 3,
+			"position_x": 369.042358398438,
+			"position_y": -69.5144500732422,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "vision"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_68",
+			"node_type": 1,
+			"position_x": 214.363128662109,
+			"position_y": -55.6555328369141,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "run"
+		}
+	],
+	"scroll_offset_x": -173.146942138672,
+	"scroll_offset_y": -46.8938217163086,
+	"zoom": 0.466507107019424
+}

@@ -18,10 +18,11 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*uid://bv2k4pn21go1v"
+FullScreenButton="*uid://djxeni8hpaynq"
 
 [display]
 
-window/size/mode=3
+window/size/viewport_height=730
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

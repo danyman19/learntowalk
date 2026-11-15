@@ -1,0 +1,251 @@
+{
+	"connections": [
+		{
+			"from_node": "GraphNode",
+			"from_port": 0,
+			"to_node": "_GraphNode_32",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_32",
+			"from_port": 0,
+			"to_node": "_GraphNode_49",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_32",
+			"from_port": 0,
+			"to_node": "_GraphNode_28",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_39",
+			"from_port": 0,
+			"to_node": "_GraphNode_28",
+			"to_port": 1
+		},
+		{
+			"from_node": "_GraphNode_28",
+			"from_port": 0,
+			"to_node": "_GraphNode_28",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_28",
+			"from_port": 0,
+			"to_node": "_GraphNode_44",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_28",
+			"from_port": 0,
+			"to_node": "_GraphNode_139",
+			"to_port": 1
+		},
+		{
+			"from_node": "_GraphNode_139",
+			"from_port": 0,
+			"to_node": "_GraphNode_132",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_49",
+			"from_port": 0,
+			"to_node": "_GraphNode_44",
+			"to_port": 1
+		},
+		{
+			"from_node": "_GraphNode_44",
+			"from_port": 0,
+			"to_node": "_GraphNode_55",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_55",
+			"from_port": 0,
+			"to_node": "_GraphNode_55",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_60",
+			"from_port": 0,
+			"to_node": "_GraphNode_55",
+			"to_port": 1
+		},
+		{
+			"from_node": "_GraphNode_55",
+			"from_port": 0,
+			"to_node": "_GraphNode_66",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_82",
+			"from_port": 0,
+			"to_node": "_GraphNode_66",
+			"to_port": 1
+		},
+		{
+			"from_node": "_GraphNode_66",
+			"from_port": 0,
+			"to_node": "_GraphNode_96",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_96",
+			"from_port": 0,
+			"to_node": "_GraphNode_139",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_96",
+			"from_port": 0,
+			"to_node": "_GraphNode_92",
+			"to_port": 0
+		}
+	],
+	"nodes": [
+		{
+			"is_greater": false,
+			"name": "_GraphNode_39",
+			"node_type": 0,
+			"position_x": 275.802276611328,
+			"position_y": -32.717399597168,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "always on"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_28",
+			"node_type": 7,
+			"position_x": 416.26953125,
+			"position_y": -149.988754272461,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "switch"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_49",
+			"node_type": 4,
+			"position_x": 358.021881103516,
+			"position_y": 119.005332946777,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 100.0,
+			"title": "sensor"
+		},
+		{
+			"is_greater": true,
+			"name": "_GraphNode_32",
+			"node_type": 4,
+			"position_x": 74.2480316162109,
+			"position_y": -34.1988868713379,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 65.0,
+			"title": "sensor"
+		},
+		{
+			"is_greater": false,
+			"name": "GraphNode",
+			"node_type": 3,
+			"position_x": -87.5906753540039,
+			"position_y": -32.1531295776367,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "vision"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_44",
+			"node_type": 7,
+			"position_x": 586.793518066406,
+			"position_y": -36.7897911071777,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "switch"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_60",
+			"node_type": 0,
+			"position_x": 586.975036621094,
+			"position_y": 134.042678833008,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "always on"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_55",
+			"node_type": 7,
+			"position_x": 771.474304199219,
+			"position_y": -26.6333503723145,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "switch"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_82",
+			"node_type": 3,
+			"position_x": 861.226013183594,
+			"position_y": 150.177597045898,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "vision"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_96",
+			"node_type": 4,
+			"position_x": 1189.86975097656,
+			"position_y": 63.6782569885254,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 58.0,
+			"title": "sensor"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_139",
+			"node_type": 7,
+			"position_x": 1395.14660644531,
+			"position_y": -145.557556152344,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "switch"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_132",
+			"node_type": 2,
+			"position_x": 1625.16467285156,
+			"position_y": -122.955513000488,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "jump"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_92",
+			"node_type": 1,
+			"position_x": 1633.3623046875,
+			"position_y": 60.0624961853027,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "run"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_66",
+			"node_type": 7,
+			"position_x": 1038.48327636719,
+			"position_y": 39.0629501342773,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "switch"
+		}
+	],
+	"scroll_offset_x": -102.155570983887,
+	"scroll_offset_y": -62.7856521606445,
+	"zoom": 0.392735123634338
+}

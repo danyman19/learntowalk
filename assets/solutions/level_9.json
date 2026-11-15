@@ -1,0 +1,131 @@
+{
+	"connections": [
+		{
+			"from_node": "_GraphNode_57",
+			"from_port": 0,
+			"to_node": "_GraphNode_61",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_61",
+			"from_port": 0,
+			"to_node": "_GraphNode_53",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_53",
+			"from_port": 0,
+			"to_node": "_GraphNode_72",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_120",
+			"from_port": 0,
+			"to_node": "_GraphNode_48",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_172",
+			"from_port": 0,
+			"to_node": "_GraphNode_120",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_172",
+			"from_port": 0,
+			"to_node": "_GraphNode_178",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_178",
+			"from_port": 0,
+			"to_node": "_GraphNode_53",
+			"to_port": 1
+		}
+	],
+	"nodes": [
+		{
+			"is_greater": false,
+			"name": "_GraphNode_57",
+			"node_type": 6,
+			"position_x": 420.311706542969,
+			"position_y": -28.2035007476807,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "light"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_61",
+			"node_type": 4,
+			"position_x": 598.435302734375,
+			"position_y": -52.2741928100586,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 100.0,
+			"title": "sensor"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_48",
+			"node_type": 1,
+			"position_x": 293.209777832031,
+			"position_y": 4.78338718414307,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "run"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_120",
+			"node_type": 4,
+			"position_x": 114.739624023438,
+			"position_y": -108.11506652832,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 93.0,
+			"title": "sensor"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_53",
+			"node_type": 7,
+			"position_x": 779.611328125,
+			"position_y": 129.200424194336,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "switch"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_72",
+			"node_type": 2,
+			"position_x": 960.700256347656,
+			"position_y": 157.141418457031,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "jump"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_172",
+			"node_type": 3,
+			"position_x": -99.0117034912109,
+			"position_y": 116.01741027832,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "vision"
+		},
+		{
+			"is_greater": true,
+			"name": "_GraphNode_178",
+			"node_type": 4,
+			"position_x": 415.158111572266,
+			"position_y": 163.560287475586,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 77.0,
+			"title": "sensor"
+		}
+	],
+	"scroll_offset_x": -105.72306060791,
+	"scroll_offset_y": -48.5810470581055,
+	"zoom": 0.374553054571152
+}

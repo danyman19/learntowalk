@@ -1,6 +1,6 @@
 extends Node2D
 
-const num_levels = 12
+const num_levels = 11
 
 func _ready() -> void:
 	for i in range(num_levels):
