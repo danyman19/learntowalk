@@ -14,6 +14,7 @@ func link(p: Player):
 	player = p
 
 func _ready() -> void:
+	add_theme_color_override("connection_color", Color.GRAY)
 	#mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pass	
 

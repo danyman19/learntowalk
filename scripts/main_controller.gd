@@ -131,7 +131,7 @@ func eval_network() -> void:
 	var adjacency := {}
 	var indegree := {}
 	cur_nodes = {}
-
+	
 	# Collect nodes and initialize dictionaries.
 	for child in graph_edit.get_children():
 		if child is NetworkNode:
@@ -146,8 +146,8 @@ func eval_network() -> void:
 			# Reset feedback detection.
 			child.has_feedback = false
 
-			cur_nodes[child.description.text] = child
-
+			cur_nodes[child.title] = child
+	
 	# Build graph.
 	for edge in edges:
 		adjacency[edge.from_node].append(edge)
@@ -193,13 +193,15 @@ func eval_network() -> void:
 		var result = current_node.evaluate()
 		if result == null:
 			result = 0.0
-
+		
 		current_node.output = result
+		current_node.update_overlay(result)
+		#print(result)
 
 		# Propagate values.
 		for edge in adjacency[current_name]:
 			var target: NetworkNode = nodes[edge.to_node]
-
+			
 			if edge.from_node == edge.to_node:
 				if edge.from_port == 0 and edge.to_port == 0:
 					var key = str(
@@ -250,10 +252,9 @@ func _on_return_button_pressed() -> void:
 
 func _on_remove_button_pressed():
 	for child in graph_edit.get_children():
-		if child is GraphNode:
-			if child.is_selected():
-				cur_nodes.erase(child.description.text)
-				child.queue_free()
+		if child is GraphNode and child.is_selected():
+			cur_nodes.erase(child.title)
+			child.queue_free()
 
 
 func _on_load_button_pressed() -> void:
@@ -264,6 +265,52 @@ func _on_load_button_pressed() -> void:
 func _on_save_button_pressed() -> void:
 	save_network()
 
+func save_network() -> void:
+	var save_data := {
+		"nodes": [],
+		"connections": []
+	}
+
+	# Save nodes
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			var node_data := {
+				"name": str(child.name),
+				"scene_path": child.scene_file_path,
+				"node_type": child.node_type,
+				"title": child.title,
+				"position_x": child.position_offset.x,
+				"position_y": child.position_offset.y,
+				"is_greater": child.is_greater,
+				"slider_value": 0.0
+			}
+
+			# Save sensor slider settings
+			if child.node_type == ENUMS.NODE_TYPE.SENSOR:
+				var slider: HSlider = child.get_node("vbox/sensor_slider")
+				node_data["slider_value"] = slider.value
+
+			save_data["nodes"].append(node_data)
+
+	# Save connections
+	for edge in graph_edit.get_connection_list():
+		save_data["connections"].append({
+			"from_node": str(edge.from_node),
+			"from_port": edge.from_port,
+			"to_node": str(edge.to_node),
+			"to_port": edge.to_port
+		})
+
+	var file = FileAccess.open("user://saved_network.json", FileAccess.WRITE)
+
+	if file == null:
+		push_error("Could not save network!")
+		return
+
+	file.store_string(JSON.stringify(save_data, "\t"))
+	file.close()
+
+	print("Network saved!")
 func load_network() -> void:
 	var path = "user://saved_network.json"
 
@@ -271,11 +318,10 @@ func load_network() -> void:
 		push_error("No saved network found!")
 		return
 
-	# Read JSON.
 	var file = FileAccess.open(path, FileAccess.READ)
 
 	if file == null:
-		push_error("Could not open saved network!")
+		push_error("Could not open network save!")
 		return
 
 	var json = JSON.new()
@@ -288,43 +334,43 @@ func load_network() -> void:
 
 	var save_data = json.data
 
-	# Clear old connections.
+	# Clear existing connections and nodes
 	graph_edit.clear_connections()
-	
 	cur_nodes.clear()
-
-	for child in graph_edit.get_children():
-		if child is NetworkNode:
-			child.free()
-	
-	# Delete old nodes.
-	for child in graph_edit.get_children():
-		if child is NetworkNode:
-			child.free()
-
-	# Clear feedback state.
 	feedback_values.clear()
 
-	# Recreate nodes.
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			child.free()
+
+	# Recreate nodes
 	for node_data in save_data["nodes"]:
-		var packed_scene = load(node_data["scene_path"]) as PackedScene
+		var scene_path = node_data["scene_path"]
+
+		if scene_path.is_empty():
+			scene_path = "res://scenes/network_node.tscn"
+
+		var packed_scene = load(scene_path) as PackedScene
 
 		if packed_scene == null:
-			push_error("Could not load scene: " + node_data["scene_path"])
+			push_error("Could not load node scene: " + scene_path)
 			continue
 
 		var new_node: NetworkNode = packed_scene.instantiate()
 
 		new_node.name = node_data["name"]
 
+		# Add before init so @onready variables are initialized.
 		graph_edit.add_child(new_node)
-
-		# Initialize node references and properties.
+		
+		var is_greater = node_data["is_greater"]
+		if is_greater:
+			print("smths greater")
 		new_node.init(
 			0,
 			node_data["node_type"],
-			node_data["description"],
-			player
+			node_data["title"],
+			player, is_greater
 		)
 
 		new_node.position_offset = Vector2(
@@ -332,7 +378,19 @@ func load_network() -> void:
 			node_data["position_y"]
 		)
 
-	# Recreate connections.
+		# Restore sensor settings
+		#new_node.is_greater = node_data["is_greater"]
+
+		if new_node.node_type == ENUMS.NODE_TYPE.SENSOR:
+			var slider: HSlider = new_node.get_node("vbox/sensor_slider")
+			slider.value = node_data["slider_value"]
+
+			#new_node.button_press() if new_node.is_greater else null
+
+		# Rebuild lookup dictionary
+		cur_nodes[new_node.title] = new_node
+
+	# Restore connections AFTER all nodes exist
 	for connection in save_data["connections"]:
 		var error_code = graph_edit.connect_node(
 			connection["from_node"],
@@ -342,52 +400,9 @@ func load_network() -> void:
 		)
 
 		if error_code != OK:
-			push_warning("Could not restore a connection!")
-	
-	cur_nodes.clear()
+			push_warning("Could not restore connection: " + str(connection))
 
-	for child in graph_edit.get_children():
-		if child is NetworkNode:
-			cur_nodes[child.description.text] = child
+	# Update node count
+	graph_edit.node_count = graph_edit.get_child_count()
+
 	print("Network loaded!")
-	
-func save_network() -> void:
-	var save_data = {
-		"nodes": [],
-		"connections": []
-	}
-
-	# Save all NetworkNodes.
-	for child in graph_edit.get_children():
-		if child is NetworkNode:
-			var node_data = {
-				"name": str(child.name),
-				"scene_path": child.scene_file_path,
-				"node_type": child.node_type,
-				"description": child.description.text,
-				"position_x": child.position_offset.x,
-				"position_y": child.position_offset.y
-			}
-
-			save_data["nodes"].append(node_data)
-
-	# Save all connections.
-	for edge in graph_edit.get_connection_list():
-		save_data["connections"].append({
-			"from_node": str(edge.from_node),
-			"from_port": edge.from_port,
-			"to_node": str(edge.to_node),
-			"to_port": edge.to_port
-		})
-
-	# Write JSON.
-	var file = FileAccess.open("user://saved_network.json", FileAccess.WRITE)
-
-	if file == null:
-		push_error("Could not save network!")
-		return
-
-	file.store_string(JSON.stringify(save_data, "\t"))
-	file.close()
-
-	print("Network saved!")

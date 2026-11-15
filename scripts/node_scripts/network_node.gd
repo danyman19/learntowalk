@@ -13,10 +13,26 @@ var is_held := false
 var inputs: Array[Array]
 var output: float
 
+var cur_texture : TextureRect
+
 var player: Player
+
+@export var run_texture : Texture2D
+@export var jump_texture : Texture2D
+@export var turn_texture : Texture2D
+@export var vision_texture : Texture2D
+@export var light_texture : Texture2D
+@export var transparent_texture : Texture2D
+
+@onready var overlay: TextureProgressBar = $TextureRect/TextureProgressBar
 
 func _ready() -> void:
 	#$vbox/description.text = description
+	#overlay.position = cur_texture.position
+	#overlay.size = cur_texture.size
+	#overlay.min_value = 0
+	#overlay.max_value = 1
+	
 	pass
 func _process(delta: float) -> void:
 	value.text = "inputs: "+str(inputs)+"\n"
@@ -25,21 +41,40 @@ func _process(delta: float) -> void:
 		var slider:HSlider = get_node("vbox/sensor_slider")
 		sensor_line.text = str(slider.value/100)
 
-func init(id, type, text, p) -> void:
+func init(id, type, text, p, is_g = false) -> void:
 	player = p
 	description = $vbox/description
 	value = $vbox/value
 	sensor_line = $vbox/sensor_line
+	cur_texture = $TextureRect
 	
 	node_type = type
-	description.text = text
+	title = text
+	#description.text = text
 	value.text = "0"
 	
 	is_held = false
 	has_feedback = false
 	
 	setup_slots()
-	setup_UI()
+	setup_texture()
+	setup_UI(is_g)
+
+func setup_texture() -> void:
+	if node_type==ENUMS.NODE_TYPE.RUN:
+		cur_texture.texture = run_texture
+	if node_type==ENUMS.NODE_TYPE.JUMP:
+		cur_texture.texture = jump_texture
+	if node_type==ENUMS.NODE_TYPE.TURN:
+		cur_texture.texture = turn_texture
+	if node_type==ENUMS.NODE_TYPE.VISION:
+		cur_texture.texture = vision_texture
+	if node_type==ENUMS.NODE_TYPE.LIGHT:
+		cur_texture.texture = light_texture
+
+func update_overlay(val: float) -> void:
+	overlay.value = clamp(val, 0.0, 1.0)*100
+	#print(clamp(val, 0.0, 1.0))
 
 func is_input():
 	return node_type==ENUMS.NODE_TYPE.ALWAYS_ON || node_type==ENUMS.NODE_TYPE.VISION||node_type==ENUMS.NODE_TYPE.LIGHT
@@ -84,17 +119,17 @@ func evaluate():
 
 func setup_slots():
 	if is_behavior():
-		title = "Behavior node"
+		#title = "Behavior node"
 		set_slot(0,
 		true, 0, Color.WHITE,
 		false, 0, Color.WHITE)
 	elif is_input():
-		title = "Input node"
+		#title = "Input node"
 		set_slot(0,
 		false, 0, Color.WHITE,
 		true, 0, Color.WHITE)
 	else:
-		title = "Middle node"
+		#title = "Middle node"
 		
 		if node_type==ENUMS.NODE_TYPE.SWITCH:
 			$testing.visible = true
@@ -106,9 +141,10 @@ func setup_slots():
 		
 		
 
-func setup_UI():
+func setup_UI(is_g: bool):
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
-		is_greater=false
+		is_greater=is_g
+		
 		var slider = HSlider.new()
 		slider.name="sensor_slider"
 		$vbox.add_child(slider)
@@ -118,9 +154,15 @@ func setup_UI():
 		button.text="less than"
 		button.pressed.connect(button_press)
 		$vbox.add_child(button)
+		
+		print(is_greater)
+		fix_button_text()
 
 func button_press():
 	is_greater=not is_greater
+	fix_button_text()
+
+func fix_button_text():
 	var button = get_node("vbox/swap_button")
 	if(is_greater):
 		button.text="greater than"

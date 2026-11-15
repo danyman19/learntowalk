@@ -1,15 +1,25 @@
 [gd_scene format=3 uid="uid://bbflumkh4pn6x"]
 
 [ext_resource type="Script" uid="uid://c0ye86tc8dgi2" path="res://scripts/node_scripts/network_node.gd" id="1_2msew"]
+[ext_resource type="Texture2D" uid="uid://crhtgb2ff02kd" path="res://assets/nodes/jump_node.png" id="2_j0sgu"]
+[ext_resource type="Texture2D" uid="uid://cr6gkxjdgwaga" path="res://assets/nodes/run_node.png" id="2_riwyg"]
+[ext_resource type="Texture2D" uid="uid://ogmkmsayt0sx" path="res://assets/nodes/turn_node.png" id="4_22otf"]
+[ext_resource type="Texture2D" uid="uid://d8mhfy2singc" path="res://assets/nodes/default_node.png" id="4_fvitm"]
+[ext_resource type="Texture2D" uid="uid://dxqeby8swmf0p" path="res://assets/nodes/vision_node.png" id="5_hssjf"]
+[ext_resource type="Texture2D" uid="uid://dm4aopodsim1h" path="res://assets/nodes/light_node.png" id="6_a8xx4"]
+[ext_resource type="Texture2D" uid="uid://bgw7gv8nvhjp" path="res://assets/nodes/transparent.png" id="7_faf0k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j0sgu"]
 
 [node name="GraphNode" type="GraphNode" unique_id=46404664]
 z_index = 100
+custom_maximum_size = Vector2(100, 150)
 offset_left = 311.0
 offset_top = 288.0
-offset_right = 442.0
-offset_bottom = 366.0
+offset_right = 665.0
+offset_bottom = 662.0
 mouse_filter = 1
-position_offset = Vector2(-439, 28)
+theme_override_styles/panel = SubResource("StyleBoxEmpty_j0sgu")
 title = "hello world"
 slot/0/left_enabled = false
 slot/0/left_type = 0
@@ -29,21 +39,55 @@ slot/1/right_type = 0
 slot/1/right_color = Color(1, 1, 1, 1)
 slot/1/right_icon = null
 slot/1/draw_stylebox = true
+slot/2/left_enabled = false
+slot/2/left_type = 0
+slot/2/left_color = Color(1, 1, 1, 1)
+slot/2/left_icon = null
+slot/2/right_enabled = false
+slot/2/right_type = 0
+slot/2/right_color = Color(1, 1, 1, 1)
+slot/2/right_icon = null
+slot/2/draw_stylebox = true
 script = ExtResource("1_2msew")
+run_texture = ExtResource("2_riwyg")
+jump_texture = ExtResource("2_j0sgu")
+turn_texture = ExtResource("4_22otf")
+vision_texture = ExtResource("5_hssjf")
+light_texture = ExtResource("6_a8xx4")
+transparent_texture = ExtResource("7_faf0k")
 
 [node name="testing" type="Label" parent="." unique_id=1907156035]
 visible = false
 layout_mode = 2
 text = "<-"
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=17180934]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("4_fvitm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="TextureRect" unique_id=62763511]
+layout_mode = 0
+offset_left = 2.999998
+offset_top = 2.0000076
+offset_right = 323.0
+offset_bottom = 319.0
+scale = Vector2(0.3, 0.3)
+fill_mode = 3
+texture_progress = ExtResource("7_faf0k")
+
 [node name="vbox" type="VBoxContainer" parent="." unique_id=12192933]
 layout_mode = 2
 
 [node name="description" type="Label" parent="vbox" unique_id=364408739]
+visible = false
 layout_mode = 2
 text = "description"
 
 [node name="value" type="Label" parent="vbox" unique_id=1878423919]
+visible = false
 layout_mode = 2
 text = "0-1"
 
