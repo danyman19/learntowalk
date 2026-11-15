@@ -1,6 +1,6 @@
 extends HBoxContainer
 
-const num_levels = 7
+const num_levels = 10
 
 func _ready() -> void:
 	for i in range(num_levels):

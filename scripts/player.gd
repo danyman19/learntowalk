@@ -43,6 +43,8 @@ func reset_player() -> void:
 	var level = GameManager.selected_level_id
 	if level==3:
 		position = Vector2(54,500)
+	elif level==10:
+		position = Vector2(54, 200)
 	else:
 		position = Vector2(54, 100)
 	

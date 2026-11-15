@@ -7,6 +7,9 @@ var value: Label
 var sensor_line: Label
 var is_greater: bool
 
+var has_feedback := false
+var is_held := false
+
 var inputs: Array[Array]
 var output: float
 
@@ -31,6 +34,9 @@ func init(id, type, text, p) -> void:
 	node_type = type
 	description.text = text
 	value.text = "0"
+	
+	is_held = false
+	has_feedback = false
 	
 	setup_slots()
 	setup_UI()
@@ -58,16 +64,20 @@ func evaluate():
 			return 1.0
 		else:
 			return 0.0
-	if node_type==ENUMS.NODE_TYPE.SWITCH:
-		if inputs[0].size()==0 or inputs[1].size()==0:
+	if node_type == ENUMS.NODE_TYPE.SWITCH:
+		if inputs[0].is_empty() or inputs[1].is_empty():
 			return 0.0
+
 		var left = inputs[0].max()
-		var right  = inputs[1].max()
-		
-		if left==1.0:
-			return right
-		else:
-			return 0.0
+		var right = inputs[1].max()
+
+		if has_feedback:
+			if left == 1.0:
+				is_held = true
+
+			return right if is_held else 0.0
+
+		return right if left == 1.0 else 0.0
 	if is_behavior():
 		return inputs[0].max()
 	return 0.0
