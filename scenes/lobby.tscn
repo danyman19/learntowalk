@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bcrkkgeyieu1n"]
+[gd_scene format=3 uid="uid://cheq11u7kov34"]
 
 [ext_resource type="Script" uid="uid://cm17qyi4adyjf" path="res://scripts/level_buttons.gd" id="1_o1atq"]
 [ext_resource type="Texture2D" uid="uid://dtb5a1hkhbsne" path="res://assets/backgrounds/level_select.png" id="2_5gu6x"]

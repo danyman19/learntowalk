@@ -19,7 +19,6 @@ var dead: bool = false
 @export var dead_scene: PackedScene
 var corpse
 
-
 func _ready():
 	ray = $RayCast2D
 	moving_dir = 1.0

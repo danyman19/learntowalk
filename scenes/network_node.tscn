@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://bgw7gv8nvhjp" path="res://assets/nodes/transparent.png" id="7_faf0k"]
 [ext_resource type="Texture2D" uid="uid://df88u6botefy3" path="res://assets/nodes/switch_node_off.png" id="8_4t773"]
 [ext_resource type="Texture2D" uid="uid://bctkt7cjoxuth" path="res://assets/nodes/switch_node_on.png" id="9_rn3yp"]
+[ext_resource type="Texture2D" uid="uid://b7i8wiwwdc3yw" path="res://assets/nodes/slider_up.png" id="10_ycxix"]
+[ext_resource type="Texture2D" uid="uid://dbbdjiqbb1vos" path="res://assets/nodes/slider_empty.png" id="11_jc0cw"]
+[ext_resource type="Texture2D" uid="uid://b8cuytlrbvp17" path="res://assets/nodes/slider_bar.png" id="12_ycxix"]
+[ext_resource type="Texture2D" uid="uid://ua4inyffkhl3" path="res://assets/nodes/slider_down.png" id="13_322bw"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j0sgu"]
 
@@ -50,6 +54,15 @@ slot/2/right_type = 0
 slot/2/right_color = Color(1, 1, 1, 1)
 slot/2/right_icon = null
 slot/2/draw_stylebox = true
+slot/3/left_enabled = false
+slot/3/left_type = 0
+slot/3/left_color = Color(1, 1, 1, 1)
+slot/3/left_icon = null
+slot/3/right_enabled = false
+slot/3/right_type = 0
+slot/3/right_color = Color(1, 1, 1, 1)
+slot/3/right_icon = null
+slot/3/draw_stylebox = true
 script = ExtResource("1_2msew")
 run_texture = ExtResource("2_riwyg")
 jump_texture = ExtResource("2_j0sgu")
@@ -59,6 +72,8 @@ light_texture = ExtResource("6_a8xx4")
 transparent_texture = ExtResource("7_faf0k")
 switch_off_texture = ExtResource("8_4t773")
 switch_on_texture = ExtResource("9_rn3yp")
+up_texture = ExtResource("10_ycxix")
+down_texture = ExtResource("13_322bw")
 
 [node name="testing" type="Label" parent="." unique_id=1907156035]
 visible = false
@@ -66,6 +81,7 @@ layout_mode = 2
 text = "<-"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=17180934]
+z_index = -1
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 texture = ExtResource("4_fvitm")
@@ -73,13 +89,13 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="TextureRect" unique_id=62763511]
+z_index = 1
 layout_mode = 0
 offset_left = 2.999998
 offset_top = 2.0000076
 offset_right = 323.0
 offset_bottom = 319.0
 scale = Vector2(0.3, 0.3)
-value = 50.0
 fill_mode = 3
 texture_progress = ExtResource("7_faf0k")
 
@@ -97,4 +113,40 @@ layout_mode = 2
 text = "0-1"
 
 [node name="sensor_line" type="Label" parent="vbox" unique_id=624085138]
+visible = false
 layout_mode = 2
+
+[node name="sensor_slider" type="HSlider" parent="vbox" unique_id=1714270340]
+visible = false
+layout_mode = 2
+
+[node name="swap_button" type="Button" parent="vbox" unique_id=247995476]
+visible = false
+layout_mode = 2
+text = "less than"
+
+[node name="Control" type="Control" parent="." unique_id=1652580521]
+visible = false
+z_index = -2
+layout_mode = 2
+
+[node name="sprite" type="Sprite2D" parent="Control" unique_id=175828199]
+position = Vector2(50, -224)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("11_jc0cw")
+
+[node name="bar" type="TextureProgressBar" parent="Control" unique_id=464256783]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -385.00003
+offset_right = 328.0
+offset_bottom = 392.99997
+scale = Vector2(0.3, 0.3)
+value = 100.0
+fill_mode = 3
+texture_progress = ExtResource("12_ycxix")
+
+[node name="indicator" type="Sprite2D" parent="Control" unique_id=706059492]
+position = Vector2(11, -359)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("13_322bw")

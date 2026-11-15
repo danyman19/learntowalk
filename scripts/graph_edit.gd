@@ -86,3 +86,11 @@ func _gui_input(event: InputEvent) -> void:
 				accept_event()
 			
 			
+
+
+func _on_node_selected(node: Node) -> void:
+	node.get_node("Control").visible = true
+
+
+func _on_node_deselected(node: Node) -> void:
+	node.get_node("Control").visible = false

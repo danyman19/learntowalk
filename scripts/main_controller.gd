@@ -62,6 +62,10 @@ func setup_level() -> void:
 		8: ["light", "switch"]
 	}
 	
+	#print(cur_level)
+	if cur_level==6:
+		node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer8/").visible = true
+	
 	for num in level_nodes.keys():
 		if cur_level < num:
 			break
@@ -268,7 +272,6 @@ func _on_remove_button_pressed():
 			cur_nodes.erase(child.title)
 			child.queue_free()
 
-
 func _on_load_button_pressed() -> void:
 	load_network()
 	_reset()
@@ -415,7 +418,7 @@ func load_network() -> void:
 		#new_node.is_greater = node_data["is_greater"]
 
 		if new_node.node_type == ENUMS.NODE_TYPE.SENSOR:
-			var slider: HSlider = new_node.get_node("vbox/sensor_slider")
+			var slider = new_node.get_node("vbox/sensor_slider")
 			slider.value = node_data["slider_value"]
 
 			#new_node.button_press() if new_node.is_greater else null
