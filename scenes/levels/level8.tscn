@@ -1,200 +1,128 @@
-[gd_scene format=3 uid="uid://o4corbrnysb"]
+[gd_scene format=3 uid="uid://2jjrxo0l8lcf"]
 
 [ext_resource type="Texture2D" uid="uid://j4xu60c72adp" path="res://icon.svg" id="1_adc7d"]
 [ext_resource type="PackedScene" uid="uid://cm3rqamkntb4o" path="res://scenes/goal.tscn" id="1_geu6g"]
 [ext_resource type="Texture2D" uid="uid://coexjsm7gtryt" path="res://assets/backgrounds/level1.webp" id="2_fklld"]
-[ext_resource type="Texture2D" uid="uid://d0f1t7avf2g04" path="res://assets/lightbulb.webp" id="3_jrs18"]
-[ext_resource type="Texture2D" uid="uid://3fq3p0amvvuk" path="res://assets/yellow.jpg" id="4_268cy"]
-[ext_resource type="Script" uid="uid://dkpkc734tgu2u" path="res://scenes/level_assets/light.gd" id="4_adc7d"]
-[ext_resource type="Script" uid="uid://ddaq4kxqi6ntf" path="res://scenes/level_assets/falling_block.gd" id="7_mnr30"]
-[ext_resource type="PackedScene" uid="uid://dma5g4nalaedv" path="res://scenes/level_assets/spike.tscn" id="8_yu5ka"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tto5"]
 size = Vector2(1175.25, 124)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3yw"]
-size = Vector2(295.5, 291)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xthml"]
+size = Vector2(331.82813, 327.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yx8vh"]
-size = Vector2(250, 183.75)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyh5q"]
+size = Vector2(222.65625, 496)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmvkm"]
-size = Vector2(309.5, 79.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qy8hv"]
+size = Vector2(81.65625, 34)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lrnn3"]
-size = Vector2(61.356083, 30.642267)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ay8rq"]
-size = Vector2(65, 64)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yu5ka"]
-size = Vector2(164, 31.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0g6gi"]
-size = Vector2(55, 63.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7is54"]
+size = Vector2(79.828125, 81.25)
 
 [node name="Node" type="Node2D" unique_id=1834324724]
-position = Vector2(10, -176)
+z_index = -10
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1657514061]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1474328236]
-position = Vector2(584, 878)
+position = Vector2(562, 679)
 shape = SubResource("RectangleShape2D_4tto5")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1501718880]
-position = Vector2(102, 700)
-shape = SubResource("RectangleShape2D_5g3yw")
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=46500725]
-position = Vector2(454, 569.125)
-shape = SubResource("RectangleShape2D_yx8vh")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1765562557]
-position = Vector2(128, 677)
-scale = Vector2(2, 2)
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=461107658]
+position = Vector2(570, 681)
+scale = Vector2(9.046875, 1)
 texture = ExtResource("1_adc7d")
 
-[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D" unique_id=1610105435]
-position = Vector2(451, 568)
-scale = Vector2(2, 1.4400005)
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1523721885]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1876602521]
+position = Vector2(1008.08594, 445.25)
+shape = SubResource("RectangleShape2D_xthml")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=139083819]
+position = Vector2(482.67188, 251)
+shape = SubResource("RectangleShape2D_wyh5q")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=2131527976]
+position = Vector2(1008, 452.00003)
+scale = Vector2(2.6093755, 2.609375)
 texture = ExtResource("1_adc7d")
 
-[node name="Sprite2D3" type="Sprite2D" parent="StaticBody2D" unique_id=2009558583]
-position = Vector2(1052, 517)
-scale = Vector2(2, 0.5)
+[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D2" unique_id=1168238331]
+position = Vector2(481, 253)
+scale = Vector2(1.7421877, 3.953125)
 texture = ExtResource("1_adc7d")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=50318769]
-position = Vector2(1084, 530)
-shape = SubResource("RectangleShape2D_qmvkm")
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1969826484]
+position = Vector2(-160, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1434377774]
+position = Vector2(796.1719, 543)
+shape = SubResource("RectangleShape2D_qy8hv")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=1049002523]
+position = Vector2(796, 543.25)
+scale = Vector2(0.6328129, 0.26171878)
+texture = ExtResource("1_adc7d")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=523771281]
+position = Vector2(2, -118)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=502356365]
+position = Vector2(796.1719, 543)
+shape = SubResource("RectangleShape2D_qy8hv")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D5" unique_id=24538582]
+position = Vector2(796, 543.25)
+scale = Vector2(0.6328129, 0.26171878)
+texture = ExtResource("1_adc7d")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="." unique_id=1998084003]
+position = Vector2(-161, -191)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=1912680192]
+position = Vector2(796.1719, 543)
+shape = SubResource("RectangleShape2D_qy8hv")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D6" unique_id=1983308300]
+position = Vector2(796, 543.25)
+scale = Vector2(0.6328129, 0.26171878)
+texture = ExtResource("1_adc7d")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="." unique_id=1983431478]
+position = Vector2(3, -245)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7" unique_id=1046550675]
+position = Vector2(796.1719, 543)
+shape = SubResource("RectangleShape2D_qy8hv")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D7" unique_id=1250687101]
+position = Vector2(796, 543.25)
+scale = Vector2(0.6328129, 0.26171878)
+texture = ExtResource("1_adc7d")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1035783009]
+position = Vector2(3, 35)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=429848368]
+position = Vector2(798.08594, 565.375)
+shape = SubResource("RectangleShape2D_7is54")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D4" unique_id=2064148347]
+position = Vector2(798, 566)
+scale = Vector2(0.6328129, 0.64843744)
+texture = ExtResource("1_adc7d")
 
 [node name="goal" parent="." unique_id=1595569838 instance=ExtResource("1_geu6g")]
-position = Vector2(39, -383)
-scale = Vector2(1.1169624, 1.7385459)
+position = Vector2(131, -225)
 
 [node name="background" type="Sprite2D" parent="." unique_id=653755132]
+visible = false
 z_index = -10
 position = Vector2(580, 405)
 scale = Vector2(0.4856115, 0.4856115)
 texture = ExtResource("2_fklld")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=215676972]
-position = Vector2(998, 230)
-rotation = 3.1415927
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("3_jrs18")
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2145542346]
-position = Vector2(261.99997, 245.00003)
-rotation = 3.1415927
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("3_jrs18")
-
-[node name="light_container" type="Node2D" parent="." unique_id=396457186]
-position = Vector2(1320, 144)
-
-[node name="Area2D" type="Area2D" parent="light_container" unique_id=1823563370]
-position = Vector2(-73, 39)
-scale = Vector2(5.420001, 8.590697)
-script = ExtResource("4_adc7d")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="light_container/Area2D" unique_id=428237451]
-position = Vector2(-201.34218, 26.584665)
-scale = Vector2(0.99999946, 0.99999964)
-shape = SubResource("RectangleShape2D_lrnn3")
-
-[node name="Sprite2D" type="Sprite2D" parent="light_container/Area2D" unique_id=1671831479]
-modulate = Color(1, 1, 0, 0.30980393)
-position = Vector2(-200.55344, 27.35517)
-scale = Vector2(0.11974173, 0.06363566)
-texture = ExtResource("4_268cy")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=103597592]
-position = Vector2(396, 249)
-
-[node name="Sprite2D3" type="Sprite2D" parent="StaticBody2D2" unique_id=1295142919]
-position = Vector2(289, 531)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_adc7d")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=131582459]
-position = Vector2(288.5, 531)
-shape = SubResource("RectangleShape2D_ay8rq")
-
-[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=333200210]
-position = Vector2(463, 185)
-
-[node name="Sprite2D3" type="Sprite2D" parent="StaticBody2D3" unique_id=2071984138]
-position = Vector2(289, 531)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_adc7d")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=632356585]
-position = Vector2(288.5, 531)
-shape = SubResource("RectangleShape2D_ay8rq")
-
-[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1588640228]
-position = Vector2(530, 122)
-
-[node name="Sprite2D3" type="Sprite2D" parent="StaticBody2D4" unique_id=656839260]
-position = Vector2(289, 531)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_adc7d")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=16370074]
-position = Vector2(288.5, 531)
-shape = SubResource("RectangleShape2D_ay8rq")
-
-[node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=1670985480]
-position = Vector2(599, 55)
-
-[node name="Sprite2D3" type="Sprite2D" parent="StaticBody2D5" unique_id=682576466]
-position = Vector2(289, 531)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_adc7d")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=1805699301]
-position = Vector2(288.5, 531)
-shape = SubResource("RectangleShape2D_ay8rq")
-
-[node name="falling_block_container" type="Node2D" parent="." unique_id=1414245381]
-position = Vector2(-110, 144)
-
-[node name="falling_block" type="StaticBody2D" parent="falling_block_container" unique_id=1643070282]
-script = ExtResource("7_mnr30")
-
-[node name="Sprite2D" type="Sprite2D" parent="falling_block_container/falling_block" unique_id=1949601590]
-position = Vector2(404, 430)
-scale = Vector2(0.5699988, 0.2734375)
-texture = ExtResource("1_adc7d")
-
-[node name="collision_shape" type="CollisionShape2D" parent="falling_block_container/falling_block" unique_id=68540731]
-position = Vector2(402, 432)
-scale = Vector2(0.5440757, -1.1452514)
-shape = SubResource("RectangleShape2D_yu5ka")
-
-[node name="detection_area" type="Area2D" parent="falling_block_container/falling_block" unique_id=1564666629]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="falling_block_container/falling_block/detection_area" unique_id=779619797]
-position = Vector2(398.5, 427.25)
-shape = SubResource("RectangleShape2D_0g6gi")
-
-[node name="spike_container" type="Node2D" parent="." unique_id=1349821986]
-position = Vector2(296, 214)
-
-[node name="spike2" parent="spike_container" unique_id=2003954459 instance=ExtResource("8_yu5ka")]
-position = Vector2(256.00003, 461)
-scale = Vector2(0.3, 0.3)
-
-[node name="spike3" parent="spike_container" unique_id=68893281 instance=ExtResource("8_yu5ka")]
-position = Vector2(307, 461)
-scale = Vector2(0.3, 0.3)
-
-[node name="spike4" parent="spike_container" unique_id=139922665 instance=ExtResource("8_yu5ka")]
-position = Vector2(357.00003, 461)
-scale = Vector2(0.3, 0.3)
-
-[node name="spike5" parent="spike_container" unique_id=729918878 instance=ExtResource("8_yu5ka")]
-position = Vector2(405, 461)
-scale = Vector2(0.3, 0.3)

@@ -17,6 +17,8 @@ var spike: Area2D
 
 var cur_level : int
 
+var feedback_values := {}
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	node_editor = $build_scene/node_editor
@@ -137,17 +139,40 @@ func eval_network() -> void:
 			adjacency[child.name] = []
 			indegree[child.name] = 0
 
-			# Create one array for each input port.
 			child.inputs.clear()
 			for i in range(child.get_input_port_count()):
 				child.inputs.append([])
+
+			# Reset feedback detection.
+			child.has_feedback = false
 
 			cur_nodes[child.description.text] = child
 
 	# Build graph.
 	for edge in edges:
 		adjacency[edge.from_node].append(edge)
-		indegree[edge.to_node] += 1
+
+		# Detect output -> own gate connections.
+		if edge.from_node == edge.to_node:
+			if edge.from_port == 0 and edge.to_port == 0:
+				nodes[edge.from_node].has_feedback = true
+		else:
+			indegree[edge.to_node] += 1
+
+	# Restore previous feedback values.
+	for edge in edges:
+		if edge.from_node == edge.to_node:
+			if edge.from_port == 0 and edge.to_port == 0:
+				var key = str(
+					edge.from_node, "_",
+					edge.from_port, "_",
+					edge.to_port
+				)
+
+				var target: NetworkNode = nodes[edge.to_node]
+				target.inputs[edge.to_port].append(
+					feedback_values.get(key, 0.0)
+				)
 
 	# Find starting nodes.
 	var queue := []
@@ -166,22 +191,32 @@ func eval_network() -> void:
 		var current_node: NetworkNode = nodes[current_name]
 
 		var result = current_node.evaluate()
-		if not result:
-			result = 0
+		if result == null:
+			result = 0.0
 
 		current_node.output = result
 
-		# Propagate values to the correct input ports.
+		# Propagate values.
 		for edge in adjacency[current_name]:
 			var target: NetworkNode = nodes[edge.to_node]
 
-			# Store the result in the appropriate input port.
-			target.inputs[edge.to_port].append(result)
+			if edge.from_node == edge.to_node:
+				if edge.from_port == 0 and edge.to_port == 0:
+					var key = str(
+						edge.from_node, "_",
+						edge.from_port, "_",
+						edge.to_port
+					)
 
-			indegree[edge.to_node] -= 1
+					# Save output for the next execution.
+					feedback_values[key] = result
+			else:
+				target.inputs[edge.to_port].append(result)
 
-			if indegree[edge.to_node] == 0:
-				queue.append(edge.to_node)
+				indegree[edge.to_node] -= 1
+
+				if indegree[edge.to_node] == 0:
+					queue.append(edge.to_node)
 
 func _on_run_button_pressed() -> void:
 	running = true
@@ -196,6 +231,14 @@ func _reset() -> void:
 	player.reset_player()
 	goal.reset_goal()
 	
+	feedback_values.clear()
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			child.has_feedback = false
+			child.is_held = false
+			child.output = 0.0
+			child.inputs.clear()
+	
 	var falling_block_container = level.get_node("falling_block_container")
 	if falling_block_container:
 		for child in falling_block_container.get_children():
@@ -209,4 +252,142 @@ func _on_remove_button_pressed():
 	for child in graph_edit.get_children():
 		if child is GraphNode:
 			if child.is_selected():
+				cur_nodes.erase(child.description.text)
 				child.queue_free()
+
+
+func _on_load_button_pressed() -> void:
+	load_network()
+	_reset()
+
+
+func _on_save_button_pressed() -> void:
+	save_network()
+
+func load_network() -> void:
+	var path = "user://saved_network.json"
+
+	if not FileAccess.file_exists(path):
+		push_error("No saved network found!")
+		return
+
+	# Read JSON.
+	var file = FileAccess.open(path, FileAccess.READ)
+
+	if file == null:
+		push_error("Could not open saved network!")
+		return
+
+	var json = JSON.new()
+	var error = json.parse(file.get_as_text())
+	file.close()
+
+	if error != OK:
+		push_error("Invalid network save file!")
+		return
+
+	var save_data = json.data
+
+	# Clear old connections.
+	graph_edit.clear_connections()
+	
+	cur_nodes.clear()
+
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			child.free()
+	
+	# Delete old nodes.
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			child.free()
+
+	# Clear feedback state.
+	feedback_values.clear()
+
+	# Recreate nodes.
+	for node_data in save_data["nodes"]:
+		var packed_scene = load(node_data["scene_path"]) as PackedScene
+
+		if packed_scene == null:
+			push_error("Could not load scene: " + node_data["scene_path"])
+			continue
+
+		var new_node: NetworkNode = packed_scene.instantiate()
+
+		new_node.name = node_data["name"]
+
+		graph_edit.add_child(new_node)
+
+		# Initialize node references and properties.
+		new_node.init(
+			0,
+			node_data["node_type"],
+			node_data["description"],
+			player
+		)
+
+		new_node.position_offset = Vector2(
+			node_data["position_x"],
+			node_data["position_y"]
+		)
+
+	# Recreate connections.
+	for connection in save_data["connections"]:
+		var error_code = graph_edit.connect_node(
+			connection["from_node"],
+			connection["from_port"],
+			connection["to_node"],
+			connection["to_port"]
+		)
+
+		if error_code != OK:
+			push_warning("Could not restore a connection!")
+	
+	cur_nodes.clear()
+
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			cur_nodes[child.description.text] = child
+	print("Network loaded!")
+	
+func save_network() -> void:
+	var save_data = {
+		"nodes": [],
+		"connections": []
+	}
+
+	# Save all NetworkNodes.
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			var node_data = {
+				"name": str(child.name),
+				"scene_path": child.scene_file_path,
+				"node_type": child.node_type,
+				"description": child.description.text,
+				"position_x": child.position_offset.x,
+				"position_y": child.position_offset.y
+			}
+
+			save_data["nodes"].append(node_data)
+
+	# Save all connections.
+	for edge in graph_edit.get_connection_list():
+		save_data["connections"].append({
+			"from_node": str(edge.from_node),
+			"from_port": edge.from_port,
+			"to_node": str(edge.to_node),
+			"to_port": edge.to_port
+		})
+
+	# Write JSON.
+	var file = FileAccess.open("user://saved_network.json", FileAccess.WRITE)
+
+	if file == null:
+		push_error("Could not save network!")
+		return
+
+	file.store_string(JSON.stringify(save_data, "\t"))
+	file.close()
+
+	print("Network saved!")

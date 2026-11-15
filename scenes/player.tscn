@@ -4,13 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://c0jwnpw03i64h" path="res://assets/robot.png" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3yw"]
-size = Vector2(129, 164.75)
+size = Vector2(78, 140)
 
 [node name="player" type="CharacterBody2D" unique_id=1035563283]
 script = ExtResource("1_onrkg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=555671181]
-position = Vector2(-6, -20)
+position = Vector2(1, -5)
 shape = SubResource("RectangleShape2D_5g3yw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1856191662]
