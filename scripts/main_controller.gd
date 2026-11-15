@@ -252,6 +252,7 @@ func _on_remove_button_pressed():
 	for child in graph_edit.get_children():
 		if child is GraphNode:
 			if child.is_selected():
+				cur_nodes.erase(child.description.text)
 				child.queue_free()
 
 
@@ -289,7 +290,13 @@ func load_network() -> void:
 
 	# Clear old connections.
 	graph_edit.clear_connections()
+	
+	cur_nodes.clear()
 
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			child.free()
+	
 	# Delete old nodes.
 	for child in graph_edit.get_children():
 		if child is NetworkNode:
@@ -336,8 +343,14 @@ func load_network() -> void:
 
 		if error_code != OK:
 			push_warning("Could not restore a connection!")
+	
+	cur_nodes.clear()
 
+	for child in graph_edit.get_children():
+		if child is NetworkNode:
+			cur_nodes[child.description.text] = child
 	print("Network loaded!")
+	
 func save_network() -> void:
 	var save_data = {
 		"nodes": [],
