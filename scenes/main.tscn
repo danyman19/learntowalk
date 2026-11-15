@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://cl2vkfhjenihp" path="res://assets/Stop_button.png" id="5_tefeu"]
 [ext_resource type="Texture2D" uid="uid://j6gaw5o7rjei" path="res://assets/menu_button.png" id="6_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://bodfh5g6gbf8w" path="res://assets/remove_button.png" id="7_tipki"]
-[ext_resource type="Texture2D" uid="uid://bb8m3kc3e0x6q" path="res://assets/you_win.png" id="8_tipki"]
+[ext_resource type="Texture2D" uid="uid://co4kpqgn6fg0w" path="res://assets/you_win2-removebg-preview.png" id="8_tipki"]
+[ext_resource type="Script" uid="uid://ufd10to27mqh" path="res://tutorial.gd" id="9_85g3d"]
+[ext_resource type="Texture2D" uid="uid://qv23a20klqrh" path="res://assets/speech_bubble-removebg-preview.png" id="10_choun"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gu6x"]
 bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
@@ -45,6 +47,9 @@ bg_color = Color(0.43137255, 0.43137255, 0.43137255, 0.23921569)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6xl0"]
 bg_color = Color(1, 1, 1, 0.19215687)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gj73m"]
+bg_color = Color(0.5137611, 0.5917481, 0.7172856, 0.725)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_en6eq"]
 bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0)
 
@@ -60,6 +65,7 @@ script = ExtResource("1_jyhfs")
 [node name="player" parent="." unique_id=1035563283 instance=ExtResource("1_0wfyh")]
 position = Vector2(-100, 528)
 scale = Vector2(0.5, 0.5)
+dead_scene = null
 
 [node name="build_scene" parent="." unique_id=2039482883 instance=ExtResource("3_sugp2")]
 position = Vector2(0, 90)
@@ -149,15 +155,29 @@ offset_right = 125.0
 offset_bottom = 629.0
 text = "Load"
 
-[node name="win_screen" type="Node2D" parent="." unique_id=1047797676]
-position = Vector2(44, -714)
+[node name="win_screen" type="Panel" parent="." unique_id=1220624674]
+z_index = 4096
+offset_left = -27.0
+offset_top = -730.0
+offset_right = -27.0
+offset_bottom = -730.0
+
+[node name="PanelContainer" type="PanelContainer" parent="win_screen" unique_id=1199601905]
+z_index = -2
+layout_mode = 0
+offset_left = 336.0
+offset_top = 118.0
+offset_right = 888.0
+offset_bottom = 543.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gj73m")
 
 [node name="win_button" type="Button" parent="win_screen" unique_id=1444506545]
 z_index = 1
-offset_left = 485.0
-offset_top = 387.0
-offset_right = 627.0
-offset_bottom = 512.0
+layout_mode = 0
+offset_left = 539.0
+offset_top = 377.0
+offset_right = 681.0
+offset_bottom = 502.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_en6eq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_cheb4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_d0mq1")
@@ -169,9 +189,41 @@ scale = Vector2(0.36055276, 0.33033574)
 texture = ExtResource("6_o6xl0")
 
 [node name="Sprite2D" type="Sprite2D" parent="win_screen" unique_id=1962215133]
-position = Vector2(531, 252)
-scale = Vector2(0.62941176, 0.43779162)
+position = Vector2(607, 261.00003)
+scale = Vector2(0.8929615, 0.74238586)
 texture = ExtResource("8_tipki")
+
+[node name="tutorial" type="Panel" parent="." unique_id=1899423454]
+offset_left = -185.0
+offset_top = -745.0
+offset_right = -185.0
+offset_bottom = -745.0
+script = ExtResource("9_85g3d")
+
+[node name="tutorial_text" type="Label" parent="tutorial" unique_id=1107421076]
+z_index = 7
+layout_mode = 0
+offset_left = 255.0
+offset_top = 845.0
+offset_right = 677.0
+offset_bottom = 968.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="close_button" type="Button" parent="tutorial" unique_id=208612107]
+z_index = 7
+layout_mode = 0
+offset_left = 514.0
+offset_top = 975.0
+offset_right = 674.0
+offset_bottom = 1015.0
+text = "Click Here to Close"
+
+[node name="speech_bubble" type="Sprite2D" parent="tutorial" unique_id=1286899597]
+z_index = 6
+position = Vector2(480.75003, 975.81256)
+scale = Vector2(1.1184213, 0.72401005)
+texture = ExtResource("10_choun")
 
 [connection signal="pressed" from="run_button" to="." method="_on_run_button_pressed"]
 [connection signal="pressed" from="stop_button" to="." method="_on_stop_button_pressed"]
@@ -180,3 +232,4 @@ texture = ExtResource("8_tipki")
 [connection signal="pressed" from="save_button" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="load_button" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="win_screen/win_button" to="." method="_on_win_button_pressed"]
+[connection signal="pressed" from="tutorial/close_button" to="tutorial" method="_on_button_pressed"]

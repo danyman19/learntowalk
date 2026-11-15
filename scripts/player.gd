@@ -62,12 +62,7 @@ func reset_player() -> void:
 	real_dir = 1.0
 	reset_raycast()
 	
-	if level==3:
-		position = Vector2(54,500)
-	elif level==10:
-		position = Vector2(54, 200)
-	else:
-		position = Vector2(54, 100)
+	init_position()
 	
 	$CollisionShape2D.set_deferred("disabled", false)
 
@@ -148,14 +143,14 @@ func die():
 
 	corpse.explode()
 	
+	init_position()
+	
+func init_position():
 	var level = GameManager.selected_level_id
-	if level==3:
-		position = Vector2(54,500)
-	elif level==10:
-		position = Vector2(54, 200)
-	else:
-		position = Vector2(54, 100)
-	
-	
+	position=Vector2(54, 420)
+	if level==5 or level==7 or level==9 or level==6:
+		position=Vector2(54, 100)
+	elif level==10 or level==11:
+		position=Vector2(54, 200)
 
 	
