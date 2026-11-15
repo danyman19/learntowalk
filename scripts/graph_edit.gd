@@ -54,6 +54,12 @@ func _on_connection_request(from_node: StringName, from_port: int, to_node: Stri
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			var hovered = get_viewport().gui_get_hovered_control()
+			if hovered is GraphNode:
+				hovered.queue_free()
+	
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 	
 			var connection = get_closest_connection_at_point(
 				event.position,
@@ -69,3 +75,5 @@ func _gui_input(event: InputEvent) -> void:
 				)
 
 				accept_event()
+			
+			

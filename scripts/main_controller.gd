@@ -203,3 +203,10 @@ func _reset() -> void:
 
 func _on_return_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/lobby.tscn")
+
+
+func _on_remove_button_pressed():
+	for child in graph_edit.get_children():
+		if child is GraphNode:
+			if child.is_selected():
+				child.queue_free()
