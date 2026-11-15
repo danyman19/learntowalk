@@ -36,7 +36,7 @@ shape = SubResource("RectangleShape2D_elm24")
 
 [node name="Sprite2D" type="Sprite2D" parent="head" unique_id=735695637]
 position = Vector2(-6, -11.75)
-scale = Vector2(0.38709676, 0.43617022)
+scale = Vector2(0.38676918, 0.43617022)
 texture = ExtResource("1_g2j6w")
 
 [node name="leftarm" type="RigidBody2D" parent="." unique_id=573937191]

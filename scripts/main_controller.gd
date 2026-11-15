@@ -91,7 +91,8 @@ func _on_goal_reached() -> void:
 func on_spike_hit() -> void:
 	done = true
 	dead = true
-
+	player.die()
+		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 var was_running:bool
 func _process(delta: float) -> void:
