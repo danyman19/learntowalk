@@ -23,6 +23,8 @@ var player: Player
 @export var vision_texture : Texture2D
 @export var light_texture : Texture2D
 @export var transparent_texture : Texture2D
+@export var switch_off_texture: Texture2D
+@export var switch_on_texture: Texture2D
 
 @onready var overlay: TextureProgressBar = $TextureRect/TextureProgressBar
 
@@ -71,6 +73,10 @@ func setup_texture() -> void:
 		cur_texture.texture = vision_texture
 	if node_type==ENUMS.NODE_TYPE.LIGHT:
 		cur_texture.texture = light_texture
+	if node_type==ENUMS.NODE_TYPE.SWITCH:
+		cur_texture.texture = switch_off_texture
+		overlay.position = Vector2(11,22)
+		overlay.scale = Vector2(0.25,0.25)
 
 func update_overlay(val: float) -> void:
 	overlay.value = clamp(val, 0.0, 1.0)*100
@@ -101,17 +107,21 @@ func evaluate():
 			return 0.0
 	if node_type == ENUMS.NODE_TYPE.SWITCH:
 		if inputs[0].is_empty() or inputs[1].is_empty():
+			cur_texture.texture = switch_off_texture
 			return 0.0
 
 		var left = inputs[0].max()
 		var right = inputs[1].max()
-
+		
 		if has_feedback:
 			if left == 1.0:
 				is_held = true
-
+			
+			var is_open = is_held
+			cur_texture.texture = switch_on_texture if is_open else switch_off_texture
 			return right if is_held else 0.0
-
+		var is_open = left == 1.0
+		cur_texture.texture = switch_on_texture if is_open else switch_off_texture
 		return right if left == 1.0 else 0.0
 	if is_behavior():
 		return inputs[0].max()
@@ -155,7 +165,6 @@ func setup_UI(is_g: bool):
 		button.pressed.connect(button_press)
 		$vbox.add_child(button)
 		
-		print(is_greater)
 		fix_button_text()
 
 func button_press():
