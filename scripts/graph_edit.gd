@@ -40,7 +40,10 @@ func _drop_data(position: Vector2, data: Variant) -> void:
 		ENUMS.NODE_TYPE.ALWAYS_ON:"always on",
 		ENUMS.NODE_TYPE.VISION:"vision",
 		ENUMS.NODE_TYPE.JUMP:"jump",
-		ENUMS.NODE_TYPE.SENSOR:"sensor"
+		ENUMS.NODE_TYPE.SENSOR:"sensor",
+		ENUMS.NODE_TYPE.TURN: "turn",
+		ENUMS.NODE_TYPE.LIGHT: "light",
+		ENUMS.NODE_TYPE.SWITCH: "switch"
 	}
 	create_node_at_pos(data.get("type"), get_description[data.get("type")], position)
 

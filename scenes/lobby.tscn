@@ -2,26 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cm17qyi4adyjf" path="res://scripts/level_buttons.gd" id="1_o1atq"]
 
-[sub_resource type="GDScript" id="GDScript_o1atq"]
-script/source = "extends Node2D
-
-
-func _ready() -> void:
-	print(\"READY\")
-
-func _process(_delta: float) -> void:
-	print(\"PROCESS\")
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed:
-		print(\"Keyboard input detected\")
-
-	if event is InputEventMouseButton and event.pressed:
-		print(\"Mouse input detected\")
-"
-
 [node name="Node2D" type="Node2D" unique_id=498343023]
-script = SubResource("GDScript_o1atq")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=997827791]
 offset_left = 196.0

@@ -18,6 +18,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func reset_goal() -> void:
+	sprite.texture = inactive_texture
+
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		goal_reached.emit()

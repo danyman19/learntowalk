@@ -5,10 +5,15 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 var run : bool
 var jump : bool
+var turn : bool
+var touching: bool
+var moving_dir: float
+var last_turn: bool
 var ray : RayCast2D
 
 func _ready():
 	ray = $RayCast2D
+	moving_dir = 1.0
 
 func get_vision():
 	if ray.is_colliding():
@@ -18,8 +23,16 @@ func get_vision():
 		
 		var proximity = 1.0 - clamp(zeroed/500.0, 0.0, 1.0)
 		var rounded = ceil(proximity*100.0)/100.0
+		if(rounded>=0.98):
+			return 1.0
 		return rounded
 	return 0.0
+
+func get_light():
+	if touching:
+		return 1.0
+	else:
+		return 0.0
 
 func _process(delta: float) -> void:
 	#print(get_vision())
@@ -53,7 +66,12 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * SPEED
 	elif run:
-		velocity.x = SPEED
+		if turn and not last_turn:
+			moving_dir = moving_dir * -1.0
+			ray.target_position *= -1
+			ray.force_raycast_update()
+		last_turn = turn
+		velocity.x = moving_dir * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
