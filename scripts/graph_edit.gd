@@ -14,6 +14,7 @@ func link(p: Player):
 	player = p
 
 func _ready() -> void:
+	add_theme_color_override("connection_color", Color.GRAY)
 	#mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pass	
 
@@ -45,7 +46,15 @@ func _drop_data(position: Vector2, data: Variant) -> void:
 		ENUMS.NODE_TYPE.LIGHT: "light",
 		ENUMS.NODE_TYPE.SWITCH: "switch"
 	}
-	create_node_at_pos(data.get("type"), get_description[data.get("type")], position)
+	var cur_type = data.get("type")
+	var valid = true
+	if cur_type == ENUMS.NODE_TYPE.RUN or cur_type == ENUMS.NODE_TYPE.JUMP or cur_type == ENUMS.NODE_TYPE.TURN:
+		for child in get_children():
+			if child is NetworkNode:
+				if child.node_type==cur_type:
+					valid=false
+	if valid:
+		create_node_at_pos(data.get("type"), get_description[data.get("type")], position)
 
 
 func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:

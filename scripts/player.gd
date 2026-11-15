@@ -12,14 +12,15 @@ var real_dir: float
 var last_turn: bool
 var ray : RayCast2D
 var turn_requested: bool = false
-<<<<<<< Updated upstream
-=======
+
 var dead: bool = false
 @onready var sprite = $Sprite2D
->>>>>>> Stashed changes
 
 @export var dead_scene: PackedScene
 var corpse
+
+@onready var sprite = $Sprite2D
+
 
 func _ready():
 	ray = $RayCast2D
@@ -79,8 +80,12 @@ func reset_player() -> void:
 func reset_raycast() -> void:
 	if real_dir == 1.0:
 		ray.target_position.x = abs(ray.target_position.x)
+		sprite.flip_h=false
+		print("right")
 	elif real_dir == -1.0:
 		ray.target_position.x = -abs(ray.target_position.x)
+		sprite.flip_h=true
+		print("left")
 
 func _physics_process(delta: float) -> void:
 	
