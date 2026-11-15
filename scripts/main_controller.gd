@@ -57,8 +57,9 @@ func setup_level() -> void:
 		3: ["vision"],
 		4: ["sensor"],
 		5: [],
-		6: [],
-		7: ["turn", "light","switch"]
+		6: ["turn"],
+		7: [],
+		8: ["light", "switch"]
 	}
 	
 	for num in level_nodes.keys():
@@ -66,20 +67,22 @@ func setup_level() -> void:
 			break
 		var types = level_nodes[num]
 		for type in types:
-			if type=="run":
-				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/run").visible=true
-			elif type=="always_on":
-				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/always_on").visible=true
+			if type=="always_on":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer/").visible=true
+			elif type=="run":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer2/").visible=true
 			elif type=="jump":
-				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/jump").visible=true
-			elif type=="sensor":
-				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/sensor").visible=true
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer3/").visible=true
 			elif type=="vision":
-				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/vision").visible=true
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer4/").visible=true
+			elif type=="sensor":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer5/").visible=true
 			elif type=="turn":
-				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/turn").visible = true
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer6/").visible = true
+			elif type=="light":
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer7/").visible = true
 			elif type=="switch":
-				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/switch").visible = true
+				node_editor.get_node("Panel/ScrollContainer/VBoxContainer/VBoxContainer8/").visible = true
 	
 
 func _on_goal_reached() -> void:
@@ -104,6 +107,9 @@ func _process(delta: float) -> void:
 				status.text = "you died :( try again"
 			else:
 				status.text = "YOU WON!!!"
+				var winscreen = get_node("win_screen")
+				winscreen.visible = true
+				winscreen.position = Vector2(-20, -6)
 	if(was_running and not running):
 		player.reset_player()
 	was_running=running
@@ -411,3 +417,7 @@ func load_network() -> void:
 	graph_edit.node_count = graph_edit.get_child_count()
 
 	print("Network loaded!")
+
+
+func _on_win_button_pressed():
+	get_tree().change_scene_to_file("res://scenes/lobby.tscn")
