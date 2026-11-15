@@ -222,3 +222,5 @@ script = ExtResource("3_atyy8")
 type = 7
 
 [connection signal="connection_request" from="node_editor/graph_edit" to="node_editor/graph_edit" method="_on_connection_request"]
+[connection signal="node_deselected" from="node_editor/graph_edit" to="node_editor/graph_edit" method="_on_node_deselected"]
+[connection signal="node_selected" from="node_editor/graph_edit" to="node_editor/graph_edit" method="_on_node_selected"]

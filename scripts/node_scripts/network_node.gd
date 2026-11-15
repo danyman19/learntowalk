@@ -26,6 +26,9 @@ var player: Player
 @export var switch_off_texture: Texture2D
 @export var switch_on_texture: Texture2D
 
+@export var up_texture : Texture2D
+@export var down_texture : Texture2D
+
 @onready var overlay: TextureProgressBar = $TextureRect/TextureProgressBar
 
 func _ready() -> void:
@@ -40,8 +43,14 @@ func _process(delta: float) -> void:
 	value.text = "inputs: "+str(inputs)+"\n"
 	value.text += "output: "+str(output)
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
-		var slider:HSlider = get_node("vbox/sensor_slider")
+		var slider = get_node("vbox/sensor_slider")
 		sensor_line.text = str(slider.value/100)
+		
+		$Control/bar.value = slider.value
+		$Control/indicator.position.y = -150-slider.value*2
+		if is_greater:
+			$Control/indicator.position.y-=40
+		
 
 func init(id, type, text, p, is_g = false) -> void:
 	player = p
@@ -98,7 +107,7 @@ func evaluate():
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
 		if inputs[0].size()==0:
 			return 0.0
-		var slider:HSlider = get_node("vbox/sensor_slider")
+		var slider = get_node("vbox/sensor_slider")
 		var res = inputs[0].max()<slider.value/100
 		if is_greater:
 			res = inputs[0].max()>slider.value/100
@@ -156,15 +165,17 @@ func setup_UI(is_g: bool):
 	if node_type==ENUMS.NODE_TYPE.SENSOR:
 		is_greater=is_g
 		
-		var slider = HSlider.new()
-		slider.name="sensor_slider"
-		$vbox.add_child(slider)
-		
-		var button = Button.new()
-		button.name="swap_button"
-		button.text="less than"
+		var button = get_node("vbox/swap_button")
 		button.pressed.connect(button_press)
-		$vbox.add_child(button)
+		button.visible = true
+		
+		var slider = get_node("vbox/sensor_slider")
+		slider.visible = true
+		
+		#var control = get_node("Control")
+		#control.visible = true
+		
+		$Control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		
 		fix_button_text()
 
@@ -176,5 +187,7 @@ func fix_button_text():
 	var button = get_node("vbox/swap_button")
 	if(is_greater):
 		button.text="greater than"
+		$Control/indicator.texture = up_texture
 	else:
 		button.text="less than"
+		$Control/indicator.texture = down_texture
