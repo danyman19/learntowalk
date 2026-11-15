@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://o4corbrnysb"]
+[gd_scene format=3 uid="uid://rdcce5lioyit"]
 
 [ext_resource type="Texture2D" uid="uid://j4xu60c72adp" path="res://icon.svg" id="1_flxei"]
 [ext_resource type="PackedScene" uid="uid://cm3rqamkntb4o" path="res://scenes/goal.tscn" id="2_esddj"]
@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://ddaq4kxqi6ntf" path="res://scenes/level_assets/falling_block.gd" id="7_eu1gj"]
 [ext_resource type="PackedScene" uid="uid://dma5g4nalaedv" path="res://scenes/level_assets/spike.tscn" id="8_ace8g"]
 [ext_resource type="Texture2D" uid="uid://buje8ddirkjn7" path="res://assets/falling_block.png" id="8_esddj"]
+[ext_resource type="Texture2D" uid="uid://danngq4ju7klb" path="res://assets/black.jpg" id="10_80f0i"]
+[ext_resource type="Shader" uid="uid://cxtp362vv38jd" path="res://scenes/levels/level9.gdshader" id="11_1na5m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4tto5"]
 size = Vector2(1175.25, 124)
@@ -17,13 +19,31 @@ size = Vector2(1175.25, 124)
 size = Vector2(295.5, 291)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yx8vh"]
-size = Vector2(250, 183.75)
+size = Vector2(246, 183.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmvkm"]
 size = Vector2(309.5, 79.5)
 
+[sub_resource type="Gradient" id="Gradient_1na5m"]
+offsets = PackedFloat32Array(0, 0.29911503, 0.6176991, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.6460177, 0.6460177, 0.6460177, 1, 0.39646015, 0.39646015, 0.39646015, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d0mq1"]
+gradient = SubResource("Gradient_1na5m")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lrnn3"]
 size = Vector2(67.71219, 62.11596)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1na5m"]
+size = Vector2(23.33947, 15.226894)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eu1gj"]
+shader = ExtResource("11_1na5m")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ay8rq"]
 size = Vector2(65, 64)
@@ -33,6 +53,18 @@ size = Vector2(164, 31.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0g6gi"]
 size = Vector2(55, 63.5)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xkdka"]
+polygon = PackedVector2Array(367, 416, 369, 449, 438, 450, 440, 414)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fal67"]
+shader = ExtResource("11_1na5m")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_1na5m"]
+polygon = PackedVector2Array(336, 489, 333, 490, 328, 499, 327, 655, 334, 661, 377, 662, 579, 662, 582, 657, 586, 486, 582, 484, 574, 483, 576, 306, 456, 303, 454, 482, 346, 482)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_fal67"]
+polygon = PackedVector2Array(-29, 558, 244, 556, 256, 562, 259, 579, 262, 849, -29, 849)
 
 [node name="Node2" type="Node2D" unique_id=1834324724]
 position = Vector2(10, -176)
@@ -44,11 +76,12 @@ position = Vector2(584, 878)
 shape = SubResource("RectangleShape2D_4tto5")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1501718880]
-position = Vector2(102, 700)
+position = Vector2(111, 700)
 shape = SubResource("RectangleShape2D_5g3yw")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=46500725]
-position = Vector2(454, 569.125)
+visible = false
+position = Vector2(453, 569)
 shape = SubResource("RectangleShape2D_yx8vh")
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1765562557]
@@ -84,10 +117,16 @@ scale = Vector2(0.6, 0.6)
 texture = ExtResource("3_flxei")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=215676972]
-position = Vector2(281.00006, 344.99997)
+position = Vector2(258, 373.00003)
 rotation = 3.1415927
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("4_esddj")
+
+[node name="PointLight2D" type="PointLight2D" parent="Sprite2D" unique_id=1746568982]
+position = Vector2(-80.00001, -109.99968)
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_d0mq1")
+texture_scale = 50.0
 
 [node name="light_container" type="Node2D" parent="." unique_id=396457186]
 position = Vector2(1320, 144)
@@ -98,14 +137,33 @@ scale = Vector2(5.420001, 8.590697)
 script = ExtResource("5_xkdka")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="light_container/Area2D" unique_id=428237451]
+visible = false
 position = Vector2(-202.6752, 43.09201)
 scale = Vector2(0.99999917, 0.99999964)
 shape = SubResource("RectangleShape2D_lrnn3")
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="light_container/Area2D" unique_id=896844083]
+visible = false
+position = Vector2(-157.88742, 26.842426)
+scale = Vector2(0.99999917, 0.99999964)
+shape = SubResource("RectangleShape2D_1na5m")
+
 [node name="Sprite2D" type="Sprite2D" parent="light_container/Area2D" unique_id=1671831479]
-modulate = Color(1, 1, 0, 0.30980393)
-position = Vector2(-203.18262, 45.39795)
-scale = Vector2(0.13819183, 0.12377776)
+visible = false
+modulate = Color(1, 1, 0, 0.07450981)
+z_index = 100
+material = SubResource("ShaderMaterial_eu1gj")
+position = Vector2(-201.98334, 48.308067)
+scale = Vector2(0.14372681, 0.115939364)
+texture = ExtResource("6_fal67")
+
+[node name="Sprite2D2" type="Sprite2D" parent="light_container/Area2D" unique_id=44896598]
+visible = false
+modulate = Color(1, 1, 0, 0.07450981)
+z_index = 100
+material = SubResource("ShaderMaterial_eu1gj")
+position = Vector2(-156.01936, 28.52408)
+scale = Vector2(0.04012909, 0.03723017)
 texture = ExtResource("6_fal67")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=103597592]
@@ -182,6 +240,9 @@ shape = SubResource("RectangleShape2D_yu5ka")
 position = Vector2(398.5, 427.25)
 shape = SubResource("RectangleShape2D_0g6gi")
 
+[node name="LightOccluder2D" type="LightOccluder2D" parent="falling_block_container/falling_block" unique_id=2085185725]
+occluder = SubResource("OccluderPolygon2D_xkdka")
+
 [node name="spike_container" type="Node2D" parent="." unique_id=1349821986]
 position = Vector2(296, 214)
 
@@ -210,3 +271,18 @@ scale = Vector2(0.3, 0.3)
 position = Vector2(140, 345)
 rotation = -1.5707964
 scale = Vector2(0.3, 0.3)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=720301440]
+visible = false
+modulate = Color(1, 1, 1, 0.38039216)
+z_index = -5
+material = SubResource("ShaderMaterial_fal67")
+position = Vector2(874.5, 577.5)
+scale = Vector2(0.8581662, 0.70916903)
+texture = ExtResource("10_80f0i")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1796046054]
+occluder = SubResource("OccluderPolygon2D_1na5m")
+
+[node name="LightOccluder2D2" type="LightOccluder2D" parent="." unique_id=55395581]
+occluder = SubResource("OccluderPolygon2D_fal67")
