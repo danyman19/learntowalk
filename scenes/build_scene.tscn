@@ -3,9 +3,24 @@
 [ext_resource type="Script" uid="uid://b5l0amnnwuvid" path="res://scripts/node_editor.gd" id="1_74cor"]
 [ext_resource type="Script" uid="uid://chv7c1couf74g" path="res://scripts/graph_edit.gd" id="2_atyy8"]
 [ext_resource type="Script" uid="uid://c7bh0bibepgm0" path="res://scripts/add_node_button.gd" id="3_atyy8"]
+[ext_resource type="Texture2D" uid="uid://cr6gkxjdgwaga" path="res://assets/nodes/run_node.png" id="4_21jic"]
+[ext_resource type="Texture2D" uid="uid://crhtgb2ff02kd" path="res://assets/nodes/jump_node.png" id="5_33a77"]
+[ext_resource type="Texture2D" uid="uid://dxqeby8swmf0p" path="res://assets/nodes/vision_node.png" id="6_56b1a"]
+[ext_resource type="Texture2D" uid="uid://d8mhfy2singc" path="res://assets/nodes/default_node.png" id="7_iiojb"]
+[ext_resource type="Texture2D" uid="uid://ogmkmsayt0sx" path="res://assets/nodes/turn_node.png" id="8_fbj6s"]
+[ext_resource type="Texture2D" uid="uid://dm4aopodsim1h" path="res://assets/nodes/light_node.png" id="9_o70o3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbc4o"]
 bg_color = Color(0.22094142, 0.22094142, 0.22094133, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tefeu"]
+bg_color = Color(0.14815652, 0.13107795, 0.13107795, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_atyy8"]
+bg_color = Color(0.14901961, 0.12941177, 0.12941177, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rhavb"]
+load_path = "res://.godot/imported/default_node.png-dac9fb76dbbc5cff4eb9960d7dbe743a.ctex"
 
 [node name="build_scene" type="Node2D" unique_id=2039482883]
 
@@ -34,6 +49,7 @@ layout_mode = 0
 offset_top = 478.0
 offset_right = 164.0
 offset_bottom = 735.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tefeu")
 
 [node name="vbox" type="VBoxContainer" parent="node_editor/panel" unique_id=1441043339]
 layout_mode = 2
@@ -48,9 +64,10 @@ offset_left = 164.0
 offset_top = 478.0
 offset_right = 282.0
 offset_bottom = 734.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_atyy8")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="node_editor/Panel" unique_id=1808358422]
-custom_maximum_size = Vector2(-1, 150)
+custom_maximum_size = Vector2(-1, 200)
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer" unique_id=2040330408]
@@ -60,50 +77,146 @@ layout_mode = 2
 layout_mode = 2
 text = "Nodes"
 
-[node name="always_on" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=30988582]
+[node name="VBoxContainer" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=1449559140]
+visible = false
 layout_mode = 2
+
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=356376151]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Always On"
+
+[node name="always_on" type="TextureButton" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer" unique_id=90931772]
+z_index = 1
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = SubResource("CompressedTexture2D_rhavb")
+stretch_mode = 0
 script = ExtResource("3_atyy8")
 
-[node name="vision" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=970561456]
+[node name="VBoxContainer2" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=268445008]
+visible = false
 layout_mode = 2
-text = "Vision"
-script = ExtResource("3_atyy8")
-type = 3
 
-[node name="run" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=1847058206]
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer2" unique_id=1911301560]
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Run"
+
+[node name="run" type="TextureButton" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer2" unique_id=1216462851]
+z_index = 1
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("4_21jic")
+stretch_mode = 0
 script = ExtResource("3_atyy8")
 type = 1
 
-[node name="jump" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=776644793]
+[node name="VBoxContainer3" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=791319267]
+visible = false
 layout_mode = 2
+
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer3" unique_id=17171172]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Jump"
+
+[node name="jump" type="TextureButton" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer3" unique_id=14813481]
+z_index = 1
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("5_33a77")
+stretch_mode = 0
 script = ExtResource("3_atyy8")
 type = 2
 
-[node name="sensor" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=385819152]
+[node name="VBoxContainer4" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=1461500540]
+visible = false
 layout_mode = 2
+
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer4" unique_id=1050570588]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Vision"
+
+[node name="vision" type="TextureButton" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer4" unique_id=2040337362]
+z_index = 1
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("6_56b1a")
+stretch_mode = 0
+script = ExtResource("3_atyy8")
+type = 3
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=246035156]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer5" unique_id=1971022362]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Sensor"
+
+[node name="sensor" type="TextureButton" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer5" unique_id=1493004484]
+z_index = 1
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("7_iiojb")
+stretch_mode = 0
 script = ExtResource("3_atyy8")
 type = 4
 
-[node name="turn" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=269532358]
+[node name="VBoxContainer6" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=703175610]
+visible = false
 layout_mode = 2
+
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer6" unique_id=573159075]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Turn"
+
+[node name="turn" type="TextureButton" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer6" unique_id=2113022368]
+z_index = 1
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("8_fbj6s")
+stretch_mode = 0
 script = ExtResource("3_atyy8")
 type = 5
 
-[node name="light" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=157097023]
+[node name="VBoxContainer7" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=657403835]
+visible = false
 layout_mode = 2
+
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer7" unique_id=1772039739]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Light"
+
+[node name="light" type="TextureButton" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer7" unique_id=897230870]
+z_index = 1
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("9_o70o3")
+stretch_mode = 0
 script = ExtResource("3_atyy8")
 type = 6
 
-[node name="switch" type="Button" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=188547342]
+[node name="VBoxContainer8" type="VBoxContainer" parent="node_editor/Panel/ScrollContainer/VBoxContainer" unique_id=841578830]
+visible = false
 layout_mode = 2
+
+[node name="Label" type="Label" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer8" unique_id=304567254]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 text = "Switch"
+
+[node name="switch" type="TextureButton" parent="node_editor/Panel/ScrollContainer/VBoxContainer/VBoxContainer8" unique_id=963879359]
+z_index = 1
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("7_iiojb")
+stretch_mode = 0
 script = ExtResource("3_atyy8")
 type = 7
 
