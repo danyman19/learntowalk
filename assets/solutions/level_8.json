@@ -1,0 +1,93 @@
+{
+	"connections": [
+		{
+			"from_node": "GraphNode",
+			"from_port": 0,
+			"to_node": "_GraphNode_167",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_176",
+			"from_port": 0,
+			"to_node": "_GraphNode_180",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_180",
+			"from_port": 0,
+			"to_node": "_GraphNode_172",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_176",
+			"from_port": 0,
+			"to_node": "_GraphNode_184",
+			"to_port": 0
+		}
+	],
+	"nodes": [
+		{
+			"is_greater": false,
+			"name": "_GraphNode_167",
+			"node_type": 1,
+			"position_x": 188.119125366211,
+			"position_y": 13.2676649093628,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "run"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_176",
+			"node_type": 3,
+			"position_x": 352.458709716797,
+			"position_y": 103.996772766113,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "vision"
+		},
+		{
+			"is_greater": true,
+			"name": "_GraphNode_180",
+			"node_type": 4,
+			"position_x": 528.184020996094,
+			"position_y": 8.13208866119385,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 61.0,
+			"title": "sensor"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_172",
+			"node_type": 2,
+			"position_x": 688.357116699219,
+			"position_y": 15.5081663131714,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "jump"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_184",
+			"node_type": 5,
+			"position_x": 696.581359863281,
+			"position_y": 170.231109619141,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "turn"
+		},
+		{
+			"is_greater": false,
+			"name": "GraphNode",
+			"node_type": 0,
+			"position_x": -30.7723236083984,
+			"position_y": 3.06447505950928,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "always on"
+		}
+	],
+	"scroll_offset_x": -129.30485534668,
+	"scroll_offset_y": -43.4526634216309,
+	"zoom": 0.453209221363068
+}

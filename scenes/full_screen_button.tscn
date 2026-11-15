@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://djxeni8hpaynq"]
+
+[ext_resource type="Script" uid="uid://dvc5dti5rxwvb" path="res://scenes/different_button_Script.gd" id="1_afyj6"]
+
+[node name="Node2D" type="CanvasLayer" unique_id=602392429]
+layer = 10
+
+[node name="Button" type="Button" parent="." unique_id=1731096645]
+offset_left = 1040.0
+offset_top = 687.0
+offset_right = 1151.0
+offset_bottom = 733.0
+text = "Fullscreen"
+script = ExtResource("1_afyj6")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

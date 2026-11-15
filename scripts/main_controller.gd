@@ -100,6 +100,7 @@ func on_spike_hit() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 var was_running:bool
 func _process(delta: float) -> void:
+	print(get_viewport_rect().size)
 	if running and not done:
 		eval_network()
 		run_behavior(true)
@@ -283,15 +284,16 @@ func _on_load_button_pressed() -> void:
 func _on_save_button_pressed() -> void:
 	save_network()
 
+#func get_network_save_path() -> String:
+	#var save_dir = "user://saved_networks"
+#
+	#DirAccess.make_dir_recursive_absolute(
+		#ProjectSettings.globalize_path(save_dir)
+	#)
+#
+	#return save_dir + "/level_" + str(GameManager.selected_level_id) + ".json"
 func get_network_save_path() -> String:
-	var save_dir = "user://saved_networks"
-
-	DirAccess.make_dir_recursive_absolute(
-		ProjectSettings.globalize_path(save_dir)
-	)
-
-	return save_dir + "/level_" + str(GameManager.selected_level_id) + ".json"
-
+	return "res://assets/solutions/level_" + str(GameManager.selected_level_id) + ".json"
 func save_network() -> void:
 	var save_data := {
 		"nodes": [],

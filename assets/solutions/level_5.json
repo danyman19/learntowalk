@@ -1,0 +1,51 @@
+{
+	"connections": [
+		{
+			"from_node": "_GraphNode_310",
+			"from_port": 0,
+			"to_node": "_GraphNode_314",
+			"to_port": 0
+		},
+		{
+			"from_node": "_GraphNode_314",
+			"from_port": 0,
+			"to_node": "GraphNode",
+			"to_port": 0
+		}
+	],
+	"nodes": [
+		{
+			"is_greater": false,
+			"name": "GraphNode",
+			"node_type": 1,
+			"position_x": 499.600006103516,
+			"position_y": 3.60004043579102,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "run"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_314",
+			"node_type": 4,
+			"position_x": 337.0,
+			"position_y": -19.7999954223633,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 7.0,
+			"title": "sensor"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_310",
+			"node_type": 3,
+			"position_x": 131.199996948242,
+			"position_y": 12.0000247955322,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "vision"
+		}
+	],
+	"scroll_offset_x": -18.6224670410156,
+	"scroll_offset_y": -53.2667388916016,
+	"zoom": 0.663543701171875
+}

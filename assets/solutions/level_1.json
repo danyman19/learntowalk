@@ -1,0 +1,35 @@
+{
+	"connections": [
+		{
+			"from_node": "GraphNode",
+			"from_port": 0,
+			"to_node": "_GraphNode_28",
+			"to_port": 0
+		}
+	],
+	"nodes": [
+		{
+			"is_greater": false,
+			"name": "GraphNode",
+			"node_type": 0,
+			"position_x": 82.0000152587891,
+			"position_y": 30.6000366210938,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "always on"
+		},
+		{
+			"is_greater": false,
+			"name": "_GraphNode_28",
+			"node_type": 1,
+			"position_x": 244.000030517578,
+			"position_y": 31.8000450134277,
+			"scene_path": "res://scenes/network_node.tscn",
+			"slider_value": 0.0,
+			"title": "run"
+		}
+	],
+	"scroll_offset_x": -37.7584228515625,
+	"scroll_offset_y": -30.0061531066895,
+	"zoom": 0.802887916564941
+}
