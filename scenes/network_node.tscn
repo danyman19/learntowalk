@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dxqeby8swmf0p" path="res://assets/nodes/vision_node.png" id="5_hssjf"]
 [ext_resource type="Texture2D" uid="uid://dm4aopodsim1h" path="res://assets/nodes/light_node.png" id="6_a8xx4"]
 [ext_resource type="Texture2D" uid="uid://bgw7gv8nvhjp" path="res://assets/nodes/transparent.png" id="7_faf0k"]
+[ext_resource type="Texture2D" uid="uid://df88u6botefy3" path="res://assets/nodes/switch_node_off.png" id="8_4t773"]
+[ext_resource type="Texture2D" uid="uid://bctkt7cjoxuth" path="res://assets/nodes/switch_node_on.png" id="9_rn3yp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j0sgu"]
 
@@ -55,6 +57,8 @@ turn_texture = ExtResource("4_22otf")
 vision_texture = ExtResource("5_hssjf")
 light_texture = ExtResource("6_a8xx4")
 transparent_texture = ExtResource("7_faf0k")
+switch_off_texture = ExtResource("8_4t773")
+switch_on_texture = ExtResource("9_rn3yp")
 
 [node name="testing" type="Label" parent="." unique_id=1907156035]
 visible = false
@@ -75,6 +79,7 @@ offset_top = 2.0000076
 offset_right = 323.0
 offset_bottom = 319.0
 scale = Vector2(0.3, 0.3)
+value = 50.0
 fill_mode = 3
 texture_progress = ExtResource("7_faf0k")
 

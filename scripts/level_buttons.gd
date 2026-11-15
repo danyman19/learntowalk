@@ -5,7 +5,13 @@ const num_levels = 12
 func _ready() -> void:
 	for i in range(num_levels):
 		var button = get_children()[i]
-		button.pressed.connect(_on_level_pressed.bind(i + 1))
+		
+		if i>=5 and i<=7:
+			button.pressed.connect(_on_level_pressed.bind(i + 2))
+		elif i==8:
+			button.pressed.connect(_on_level_pressed.bind(6))
+		else:
+			button.pressed.connect(_on_level_pressed.bind(i + 1))
 		
 func _on_level_pressed(level_id: int):
 	#print("Clicked level: ", level_id)

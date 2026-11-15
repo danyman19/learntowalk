@@ -277,10 +277,22 @@ func _on_load_button_pressed() -> void:
 func _on_save_button_pressed() -> void:
 	save_network()
 
+func get_network_save_path() -> String:
+	var save_dir = "user://saved_networks"
+
+	DirAccess.make_dir_recursive_absolute(
+		ProjectSettings.globalize_path(save_dir)
+	)
+
+	return save_dir + "/level_" + str(GameManager.selected_level_id) + ".json"
+
 func save_network() -> void:
 	var save_data := {
 		"nodes": [],
-		"connections": []
+		"connections": [],
+		"scroll_offset_x": graph_edit.scroll_offset.x,
+		"scroll_offset_y": graph_edit.scroll_offset.y,
+		"zoom": graph_edit.zoom
 	}
 
 	# Save nodes
@@ -312,8 +324,8 @@ func save_network() -> void:
 			"to_node": str(edge.to_node),
 			"to_port": edge.to_port
 		})
-
-	var file = FileAccess.open("user://saved_network.json", FileAccess.WRITE)
+	var path = get_network_save_path()
+	var file = FileAccess.open(path, FileAccess.WRITE)
 
 	if file == null:
 		push_error("Could not save network!")
@@ -324,7 +336,8 @@ func save_network() -> void:
 
 	print("Network saved!")
 func load_network() -> void:
-	var path = "user://saved_network.json"
+	#var path = "user://saved_network.json"
+	var path = get_network_save_path()
 
 	if not FileAccess.file_exists(path):
 		push_error("No saved network found!")
@@ -350,6 +363,15 @@ func load_network() -> void:
 	graph_edit.clear_connections()
 	cur_nodes.clear()
 	feedback_values.clear()
+	
+	if graph_edit.zoom:
+		graph_edit.zoom = float(save_data.get("zoom", 1.0))
+
+	if graph_edit.scroll_offset:
+		graph_edit.scroll_offset = Vector2(
+			float(save_data.get("scroll_offset_x", 0.0)),
+			float(save_data.get("scroll_offset_y", 0.0))
+		)
 
 	for child in graph_edit.get_children():
 		if child is NetworkNode:
@@ -361,7 +383,7 @@ func load_network() -> void:
 
 		if scene_path.is_empty():
 			scene_path = "res://scenes/network_node.tscn"
-
+		
 		var packed_scene = load(scene_path) as PackedScene
 
 		if packed_scene == null:
@@ -376,8 +398,7 @@ func load_network() -> void:
 		graph_edit.add_child(new_node)
 		
 		var is_greater = node_data["is_greater"]
-		if is_greater:
-			print("smths greater")
+		
 		new_node.init(
 			0,
 			node_data["node_type"],

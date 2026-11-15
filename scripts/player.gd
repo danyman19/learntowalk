@@ -31,9 +31,11 @@ func get_vision():
 	if ray.is_colliding():
 		var collision_point = ray.get_collision_point()
 		var distance = global_position.distance_to(collision_point)
-		var zeroed = distance-29.26953125
+		#var zeroed = distance-29.26953125
+		var zeroed = distance-21.0748291015625
 		
-		var proximity = 1.0 - clamp(zeroed/500.0, 0.0, 1.0)
+		var max = 300.0
+		var proximity = 1.0 - clamp(zeroed/max, 0.0, 1.0)
 		var rounded = ceil(proximity*100.0)/100.0
 		if(rounded>=0.98):
 			return 1.0
@@ -81,11 +83,9 @@ func reset_raycast() -> void:
 	if real_dir == 1.0:
 		ray.target_position.x = abs(ray.target_position.x)
 		sprite.flip_h=false
-		print("right")
 	elif real_dir == -1.0:
 		ray.target_position.x = -abs(ray.target_position.x)
 		sprite.flip_h=true
-		print("left")
 
 func _physics_process(delta: float) -> void:
 	
@@ -119,6 +119,7 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * SPEED
 		
+	#elif is_on_floor():
 	elif run:
 		velocity.x = real_dir * SPEED
 	else:
