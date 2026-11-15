@@ -90,6 +90,7 @@ func on_spike_hit() -> void:
 	dead = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+var was_running:bool
 func _process(delta: float) -> void:
 	if running and not done:
 		eval_network()
@@ -103,6 +104,9 @@ func _process(delta: float) -> void:
 				status.text = "you died :( try again"
 			else:
 				status.text = "YOU WON!!!"
+	if(was_running and not running):
+		player.reset_player()
+	was_running=running
 
 func run_behavior(go: bool) -> void:
 	var run_node : NetworkNode = cur_nodes.get("run")
@@ -220,6 +224,7 @@ func eval_network() -> void:
 
 func _on_run_button_pressed() -> void:
 	running = true
+	was_running = true
 
 func _on_stop_button_pressed() -> void:
 	_reset()
