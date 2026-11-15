@@ -8,7 +8,7 @@
 size = Vector2(78, 140)
 
 [node name="player" type="CharacterBody2D" unique_id=1035563283]
-z_index = 4096
+z_index = 3000
 script = ExtResource("1_onrkg")
 dead_scene = ExtResource("2_qhqgy")
 
