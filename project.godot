@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="learntowalk"
-run/main_scene="uid://cheq11u7kov34"
+run/main_scene="uid://on5oydwxbyxw"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -15,7 +15,9 @@ func link(p: Player):
 
 func _ready() -> void:
 	add_theme_color_override("connection_color", Color.GRAY)
-	#mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	#mouse_filter = Control.MOUSE_FILTER_STOP
 	pass	
 
 func _process(delta: float) -> void:
@@ -89,7 +91,8 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _on_node_selected(node: Node) -> void:
-	node.get_node("Control").visible = true
+	if node.node_type==ENUMS.NODE_TYPE.SENSOR:
+		node.get_node("Control").visible = true
 
 
 func _on_node_deselected(node: Node) -> void:
