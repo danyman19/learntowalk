@@ -1,8 +1,8 @@
 ### Learn to Walk - Hack Umass 2026 Submission
 
-Devpost: https://devpost.com/software/learntowalk
-Playable link: https://danyman19.itch.io/learn-to-walk
-Demo videos: https://www.youtube.com/watch?v=lOKe4CEFQ4U / https://www.youtube.com/watch?v=v3AkEP-FoYU
+Devpost: https://devpost.com/software/learntowalk  
+Playable link: https://danyman19.itch.io/learn-to-walk  
+Demo videos: https://www.youtube.com/watch?v=lOKe4CEFQ4U / https://www.youtube.com/watch?v=v3AkEP-FoYU  
 
 ## Inspiration
 
